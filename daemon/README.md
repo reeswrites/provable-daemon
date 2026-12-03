@@ -16,7 +16,7 @@ Consent rules A1–A12 from [`spec/consent-spec-v0.md`](../spec/consent-spec-v0.
 Run from the repo root:
 
 ```
-.venv/bin/python -m unittest discover -s daemon -t daemon   # both engines, must agree (34 tests)
+.venv/bin/python -m unittest discover -s daemon -t daemon   # both engines, must agree (35 tests)
 PD_ENGINE=python python3 -m unittest discover -s daemon -t daemon   # standard library only
 ```
 

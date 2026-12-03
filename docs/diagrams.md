@@ -34,7 +34,7 @@ Three independent encodings check the same rules. If they disagree, the action i
 
 ```mermaid
 flowchart TB
-    PY["Python gate<br/>runtime, 34 tests"]
+    PY["Python gate<br/>runtime, 35 tests"]
     CED["Cedar policies<br/>exhaustive, 221,184 requests"]
     TLA["TLA+ model<br/>all runs checked by TLC, red team"]
     ENV["Cross-checked envelope<br/>engines disagree → action blocked"]

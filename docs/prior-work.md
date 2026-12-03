@@ -77,4 +77,4 @@ Why it may not have been done: the parts live in fields that rarely meet (philos
 
 ## Related notes
 
-- Repo: [multi-agent-rules](https://github.com/reeswrites/collective-pleasure) (related formal-rules work)
+- Repo: [collective-pleasure](https://github.com/reeswrites/collective-pleasure) (related formal-rules work)

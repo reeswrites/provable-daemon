@@ -10,7 +10,7 @@ Rees's words: "whatever I could that I would need to prove that you could have t
 - **C2 Not manipulative** — proven + audited: influence only via an approved strategy list (disclosure test), every use logged; consent checked by teach-back.
 - **C3 Beneficial** — measured: liking calibration (nudges lead to things liked on reflection), wellbeing over time, taste expansion without homogenization; wanting not increased.
 - **C4 Keeps the self** — measured: periodic source-confusion tests, daemon-free stretches to check dependence, ongoing re-consent including past-self's recorded reasons; PID gains bounded with stability shown within a model.
-- **C5 Fair to others** — proven rules + measured: relayed people consent; bystander norms; multi-agent rules for daemon interaction (multi-agent-rules repo).
+- **C5 Fair to others** — proven rules + measured: relayed people consent; bystander norms; multi-agent rules for daemon interaction (collective-pleasure repo).
 - **C6 Acts in your best interest** (🤖 Claude draft, candidate, Dec 3 night; not in the source note) — proven process + measured outcome: loyalty (no objective but the person's endorsed ones), care (record consulted, acted only above the success bar; calibration measured), candor (deception checks; material changes announced). See the prose spec's "acts in your best interest" additions.
 
 Background: tulpamancy (Veissière 2015 ethnography: tulpamancers mostly report better wellbeing and keep source monitoring); Luhrmann, When God Talks Back (2012); MIT AlterEgo silent-speech interface (2018); neurorights (Ienca & Andorno 2017: cognitive liberty, mental privacy, mental integrity, psychological continuity).
@@ -20,4 +20,5 @@ Background: tulpamancy (Veissière 2015 ethnography: tulpamancers mostly report 
 - C1, C2: [`spec/consent-spec-v0.md`](../spec/consent-spec-v0.md) (rules), `proofs/` (later)
 - C3: [`evidence/c3-n-of-1-design.md`](../evidence/c3-n-of-1-design.md)
 - C4: not yet drafted
-- C5: [reeswrites/multi-agent-rules](https://github.com/reeswrites/collective-pleasure)
+- C5: [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure)
+- C6: [`spec/philosophical-spec.md`](../spec/philosophical-spec.md) ("acts in your best interest" candidate additions); success bar in [`docs/roadmap.md`](../docs/roadmap.md) phase 1A

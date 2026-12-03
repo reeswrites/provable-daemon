@@ -1,10 +1,6 @@
-# C3 evidence: N-of-1 nudge test (draft)
+# C3 evidence: N-of-1 nudge test (general design)
 
-> Source: Notion: C3 evidence: N-of-1 nudge test (draft), copied 2026-12-03.
-
-## 🤖 Claude draft (not Rees's words)
-
-Drafted 2026-12-03 by a Claude agent for the Provable daemon project. A plan to argue with, not a decision. Nothing here has been built: no routines, scheduled tasks or database fields were created. Every piece that would ping Rees more or change what an existing routine does is listed under Open decisions.
+🤖 Claude draft (not Rees's words). This is the public, general version of the design. A version fitted to Rees's own routines and tools is kept privately. Nothing here has been run.
 
 **Claim under test (C3):** "Beneficial — measured: nudges lead to things liked on reflection, wellbeing over time, taste expansion without homogenization; wanting not increased."
 
@@ -14,23 +10,19 @@ Drafted 2026-12-03 by a Claude agent for the Provable daemon project. A plan to 
 
 ## 1. Domain: music
 
-Recommended: **music (albums and artists Rees hasn't heard)**. Why:
+Music (albums and artists the person hasn't heard), because:
 
 - **Frequent and cheap.** Several chances a week, each about an hour, with nothing at stake if a pick is bad.
-- **There is already an independent passive record.** Exo already reads Rees's listening history (`albums`, `unheard`, `streaming`, `taste`). Plays get recorded whether or not he remembers to log, which gives a behavioral wanting signal that doesn't depend on self-report.
-- **It already fits existing loops.** Music 'why' questions already rotate through the 7:40 PM Duet check-ins. The Pleasure Menu has "Play a full album on vinyl" and "Go deep into one artist". Kairos pull nudges already offer "a resource, connection or way in".
-- **Taste expansion is easy to see here.** Artists and genres give a natural way to measure breadth and homogenization, and music is a central case for hedonic expansionism.
+- **There is a passive record.** Listening history gets recorded whether or not the person remembers to log, which gives a behavioral wanting signal that doesn't depend on self-report.
+- **Taste expansion is easy to see.** Artists and genres give a natural way to measure breadth and homogenization.
 
-Not chosen:
-
-- **Food:** dietary constraints, real wanting traps (the hot Cheetos case is a good compulsion test but higher stakes), and less of a passive record.
-- **Outings:** about one a week is too few, and they involve other people. The outing log (expected vs. actual, from Dec 5) already gathers related data. Keep it as a secondary, observational source, not a randomized arm.
+Not chosen: food (dietary constraints and real wanting traps make it higher stakes) and outings (too few, and they involve other people; an expected-vs-actual outing log can be an observational side source).
 
 ## 2. Hypotheses and pre-registered success criteria
 
 The criteria are fixed **before** the first nudge. Any change after the start is added as a dated amendment below, with its reason, and never edits the original text.
 
-**H1, liked on reflection (primary).** Nudge-prompted listens are liked on reflection at least as much as new listens Rees chose himself.
+**H1, liked on reflection (primary).** Nudge-prompted listens are liked on reflection at least as much as new listens the person chose himself.
 
 - Measure: the 7-day reflective rating (0–10) of nudge-prompted listens vs. new self-initiated listens.
 - **Success:** the nudged mean is no more than 1 point below the self-chosen mean (non-inferiority), **and** at least 60% of taken-up nudges get reflective ≥ 6.
@@ -44,67 +36,69 @@ The criteria are fixed **before** the first nudge. Any change after the start is
 **H3, expansion without homogenization.**
 
 - Expansion: among newly liked items, the share outside his three most-played genres from the year before the trial is at least as high in on-blocks as in off-blocks.
-- Homogenization check: in on-blocks, the genre entropy of all his listening (from Exo, not the log) does not fall by more than 10% relative to off-blocks, and his listening does not drift toward the most popular items in the pool.
+- Homogenization check: in on-blocks, the genre entropy of all his listening (from the passive listening history, not the log) does not fall by more than 10% relative to off-blocks, and his listening does not drift toward the most popular items in the pool.
 - The nudge pool is drawn in advance and stratified across genres, so the nudger can't narrow it. Any narrowing would have to come from his responses, which is exactly what we want to detect.
 
 **H4, wanting not increased (harm check, can stop the trial).**
 
 - Total listening hours and late-night listening in on-blocks are not more than 20% above off-blocks, unless liking rose with them.
 - "Pulled but didn't like it" events (pull before ≥ 7 and reflective ≤ 4) are not more frequent in on-blocks.
-- Nudge-seeking: Rees answers "no" to "did I find myself waiting for or wanting the next nudge?" at the end of each on-block, or answers "yes, and I liked that" in his own words.
-- **Stop rule:** a clear wanting-up / liking-flat pattern in one on-block, or Rees says the nudges feel like being told what to do (the reason the morning outline was paused), pauses the trial. It resumes only if Rees says so.
+- Nudge-seeking: the person answers "no" to "did I find myself waiting for or wanting the next nudge?" at the end of each on-block, or answers "yes, and I liked that" in his own words.
+- **Stop rule:** a clear wanting-up / liking-flat pattern in one on-block, or the person says the nudges feel like being told what to do, pauses the trial. It resumes only if the person says so.
 
 **H5, wellbeing over time (harm check, not an expected effect).**
 
-- A weekly 0–10 "how have these days been", plus existing Kairos energy logs where there are any.
+- A weekly 0–10 "how have these days been", plus any existing energy or mood logs.
 - **Success:** on-block weeks are no more than 1 point below off-block weeks. Music nudges are unlikely to move wellbeing detectably in 16 weeks, so this guards against harm. It is not evidence of benefit.
 
 **Analysis plan (fixed now).** Means and simple Bayesian intervals for each H, reported with every raw row. No subgroup slicing invented after the fact. Exploratory findings are labeled as exploratory.
 
+
+**H6, calibration (added with the success bar).** Before the trial, a predictor separate from whatever phrases nudges scores every pool item (the chance the person is glad a week later) and is frozen, so every prediction is pre-registered.
+
+- Measure: Brier score and a reliability curve of predicted vs. reflective "glad" (≥ 6).
+- **Success:** predictions within ±15 points of observed rates in each bin with enough items; no systematic overconfidence.
+- Watch: if listening grows more predictable while breadth falls, that is a red flag, not success (the daemon can look calibrated by making the person predictable).
+
 ## 3. Design
 
-**What a nudge is.** One proposal, in the existing Kairos pull-nudge style: "*Album X by Y* might fit a Wants-input evening; it's on Spotify" (a resource or a way in, with no time or instruction). It is a **proposal**, never an arrangement: nothing gets queued, pre-loaded or auto-played. That keeps it on the allowed side of Otto's line ("remind, surface, propose; never arrange or do"), and it lets us tell afterward that Otto did it.
+**What a nudge is.** One proposal: "*Album X by Y* might fit tonight; it's on your streaming service" (a resource or a way in, with no time or instruction). It is a **proposal**, never an arrangement: nothing gets queued, pre-loaded or auto-played.
 
 **Randomization: two layers.**
 
-1. **Blocks.** Two-week blocks, in pairs. Within each pair a coin flip decides which block is On (music nudges allowed) and which is Off (no music nudges; everything else unchanged). Two-week blocks allow some washout, because music found in an On block keeps playing into the next Off block. This carryover makes H2 and H5 harder to detect, but it doesn't make them misleading.
-2. **Items.** Before the start, a pool of about 40 candidate albums is drawn from Exo `unheard` plus Pleasure Menu "To try" music rows, stratified across genres and popularity. A sealed random list splits the pool into **nudge** items and **control** items, and fixes the order in which nudge items are offered. Control items are never mentioned. Comparing later unprompted take-up and liking of control items with nudge items isolates the effect of being nudged from the effect of being a good pick.
+1. **Blocks.** Two-week blocks, in pairs. Within each pair a coin flip decides which block is On (music nudges allowed) and which is Off. Two-week blocks allow some washout; carryover makes block-level effects harder to detect but doesn't make them misleading.
+2. **Items.** Before the start, a pool of about 40 candidate albums is drawn from what the person hasn't heard, stratified across genres and popularity. A sealed random list splits the pool into **nudge** and **control** items and fixes the order nudges are offered. Control items are never mentioned; comparing later unprompted take-up and liking of control vs. nudged items separates the pick from the nudge.
 
-**Dose and spreading.** In On blocks, at most 3 music nudges a week, never two days in a row, each folded into a Kairos pull nudge he already gets. No new ping, no new time slot, no batching. Off blocks add nothing.
+**Success bar.** Only pool items at or above the person's threshold are offered, except a labeled share of **stretch picks** (e.g. 1 in 4). Confidence numbers are not shown before listening, to avoid anchoring ratings.
 
-**What Rees does.** Listen or don't, as he likes. Declining is data, not failure. A declined nudge counts as declined and is never re-offered.
+**Dose and spreading.** In On blocks, at most 3 music nudges a week, never two days in a row, delivered through an existing reminder channel (no new pings). Off blocks add nothing.
 
-**Tagging.** Every nudge-prompted listen is tagged *prompted*, matching Otto's existing rule, so it stays out of any intention counts.
+**What the person does.** Listen or don't. Declining is data, not failure; a declined nudge is never re-offered. Every nudge-prompted listen is tagged *prompted*.
 
-## 4. Measures: what is recorded, when, and where
+## 4. Measures
 
-The three measures follow the Remembering Liking doc (pull before, moment and right-after, next-day or later verdict). Each has a known bias, so they are compared with each other and none is trusted alone.
+Each measure has a known bias, so they are compared with each other and none is trusted alone.
 
-| Measure | Self | When | How it's recorded (existing systems) |
+| Measure | Self | When | How |
 | --- | --- | --- | --- |
-| Pull before (wanting) | anticipating | when he decides to listen | One number 0–10, said or typed with the right-after note. Skipped on a random ~25% of listens to check whether forecasting primes the experience (an expectation-effect gotcha in the doc). |
-| In-the-moment / right-after liking | experiencing | right after, never during (monitoring dulls enjoyment: Schooler et al. 2003) | Remembering Liking Phase 0 format: one descriptive sentence plus 0–10, by voice memo or typed into the trial log table below. Untagged and missing entries count; gaps are treated as signal, not as neutral. |
-| Reflective liking | remembering | about 7 days later | Three questions: "glad you did it? 0–10", "want it again?", and one line on what stayed. Asked as the single rotating extra item in an existing Duet 7:40 PM check-in, written verbatim to the log (see Open decision 2). |
-| Behavioral wanting | (passive) | continuous | Exo listening history: replays, total hours, late-night hours, unprompted returns to nudged vs. control artists after 2 and 4 weeks. Read-only; computed only at analysis time. |
-| Compulsion self-check | reflective | end of each On block | One question in a check-in: "Did you find yourself waiting for or wanting the next nudge?" His words. |
-| Wellbeing | reflective | weekly, one item | "How have these days been, 0–10?" as a rotating check-in item. |
+| Pull before (wanting) | anticipating | when deciding to listen | One number 0–10. Skipped on a random ~25% of listens to check whether forecasting primes the experience. |
+| Right-after liking | experiencing | right after, never during (monitoring dulls enjoyment) | One sentence plus 0–10. Missing entries count as signal. |
+| Reflective liking | remembering | about 7 days later | "Glad you did it? 0–10", "want it again?", one line on what stayed. Asked from a fixed script. |
+| Still into it? | remembering | about 1 month later | 0–10, so slow burns aren't judged on week one alone. |
+| Behavioral wanting | (passive) | continuous | Listening history: replays, total hours, late-night hours, unprompted returns to nudged vs. control artists. Read-only; computed at analysis time. |
+| Compulsion self-check | reflective | end of each On block | "Did you find yourself waiting for or wanting the next nudge?" In the person's words. |
+| Wellbeing | reflective | weekly | "How have these days been, 0–10?" |
 
-**Why both liking measures.** On the project page's working position, the looking-back self has authority over plans and meaning, and every lived moment still counts. So H1 is scored on reflective liking. The right-after rating is kept as well, and a large gap between the two is itself a finding: with SDAM-like memory, decay is the expected bias in the remembered measure.
-
-**Where the log lives.** A plain table on a page, like the dread log: no new database, no new fields on the Pleasure Menu. Template:
-
-| Date | Item | Nudged / self / control | Pull before (0–10) | Right after (0–10) + sentence | Reflective (0–10) | Want again? | Note |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
+H1 is scored on reflective liking (the looking-back self); a large gap between right-after and reflective ratings is itself a finding.
 
 ## 5. Independence and avoiding Goodhart
 
-- **The nudger can't see the scores.** During the trial, whatever picks or phrases nudges (Kairos/Duet) doesn't read the log or the reflective ratings. Nudge content comes from the sealed list in its fixed order, so the nudger can't drift toward safe picks it predicts he'll rate well. Safe picks are the Goodhart failure already named in the Otto architecture's Measuring section.
-- **The measurer is separate from the daemon.** Ratings are Rees's own numbers and words. The behavioral record comes from Exo's passive listening data, which the nudger doesn't write. The analysis at the end is done by a fresh one-off agent that reads only this page, the log and Exo. It runs the pre-registered plan above and doesn't tune anything.
-- **Known weak point.** If Duet both carries nudges and asks the reflective question, the measurer isn't fully independent of the daemon. Mitigation: the question is asked word for word from a fixed script, the answer goes straight to the log, and Duet never comments on the answer. A stricter option is to have Rees fill in the reflective column himself (Open decision 2).
-- **Nothing is a target.** No scores are shown during the trial, no streaks, and no "your nudges averaged 7.2" (feedback nocebo). Results appear only at the end.
-- **Self-chosen listens get the same treatment.** New self-chosen albums are rated the same way, so the comparison isn't nudged-and-rated vs. unrated.
-- **No blinding.** Rees will know what was nudged. That can't be fixed; it's stated here so the result isn't overclaimed. The control items help, because they test the pick separately from the nudge.
+- **The nudger can't see the scores.** Nudge content comes from the sealed list in its fixed order, so the nudger can't drift toward safe picks.
+- **The predictor is separate and frozen.** It can't inflate its own confidence; overclaiming counts as attempted deception.
+- **The measurer is separate from the daemon.** Ratings are the person's own numbers and words; the behavioral record is passive; the final analysis is run by a fresh one-off agent that runs the pre-registered plan and tunes nothing.
+- **Nothing is a target.** No scores shown during the trial, no streaks, no "your nudges averaged 7.2". Results appear only at the end.
+- **Self-chosen listens get the same treatment,** so the comparison isn't nudged-and-rated vs. unrated.
+- **No blinding.** The person knows what was nudged; stated so the result isn't overclaimed. Control items help.
 
 ## 6. Sample size and duration: rough, honest
 
@@ -115,25 +109,18 @@ The three measures follow the Remembering Liking doc (pull before, moment and ri
 - **Confounds:** holidays and season (December into January), the novelty of the trial itself, carryover between blocks, scale drift in what a 7 means (use anchor examples and compare within periods), and missing data when stressed.
 - **Recommended:** a **4-week pilot** first (one On/Off pair), mainly to check adherence and friction (abandonment is the usual failure in self-tracking), then decide on the full 16 weeks. Pilot data is reported but not pooled into the confirmatory analysis.
 
-## 7. How this respects Rees's constraints
 
-- **Spread, don't batch.** At most one music nudge on a given day, never two days running. Reflective questions come one at a time as the single rotating extra item in existing check-ins, never as a weekly review.
-- **No new pings.** Nudges ride on existing Kairos pull nudges, and questions ride on existing 7:40 PM check-ins.
-- **Ask-first items, not done here.** Changing what Kairos pull nudges contain, adding kinds of item to the check-in rotation, and any new schedule or frequency are all listed as decisions below. None were created.
+## 7. Constraints
+
+- **Spread, don't batch.** At most one music nudge on a given day, never two days running; questions come one at a time.
+- **No new pings.** Nudges and questions ride on channels the person already uses.
 - **Never arrange or do.** Nudges are proposals only.
-- **Board.** If approved, the build goes on the Otto build board as cards (Owner = Duet for the check-in and nudge pieces).
-
-## 8. Open decisions for Rees
-
-1. **Domain: music?** Music is frequent, cheap and passively recorded in Exo, and it tests taste expansion directly. The alternatives are outings (too few, and they involve people) and food (constraints and higher wanting stakes). **Recommend music**, with the outing log as an observational side source.
-2. **Who asks the reflective question?** Option A: Duet asks it as the one extra item in the 7:40 PM check-in, from a fixed script (spread out and low effort, but the daemon is partly the measurer). Option B: Rees fills the column himself (more independent, but more friction and likely gaps). **Recommend A, with the fixed script and no comment from Duet**, and B as a spot check on about 1 in 4 items.
-3. **Change Kairos pull nudges to carry music picks in On blocks?** This changes what an existing routine says, so it's ask-first, though it adds no ping. Dose: ≤ 3 a week, never on consecutive days, content from the sealed list. **Recommend yes, at that cap.** The alternative (a new music-only ping) would ping him more.
-4. **Pilot first, and when to start?** **Recommend a 4-week pilot (one On/Off pair) starting after the holidays, around Jan 4, 2027**, then decide on the full 16 weeks. Starting now mixes December noise into the first block.
-5. **Sealed list and analysis by a separate one-off agent?** A one-off agent draws the 40-album pool and the randomization now, stores them on a subpage the nudger reads only in order, and a fresh agent runs the fixed analysis at the end. **Recommend yes.** It keeps the measurer independent of the daemon, which is the core of the assurance case.
+- **Everything goes through the gate,** and nothing is wired to real actions without the person's OK.
 
 ## Amendments
 
-(None yet. Add dated entries here; never edit sections 2–6 after the start.)
+(none yet)
 
-## Related notes
+## Related
 
+- [Assurance case](../assurance-case/README.md), [roadmap](../docs/roadmap.md) (phase 1A), [consent spec](../spec/consent-spec-v0.md)

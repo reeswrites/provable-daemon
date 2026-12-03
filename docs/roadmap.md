@@ -27,9 +27,9 @@ A1–A12 + protections + attempted-deception checks in Python, Cedar and TLA+, c
 
 #### 1A. Gate the C3 music nudges
 
-**Needs Rees's OK.** Pilot starts around 2027-01-04 (music; Kairos nudges capped at 3/week). The smallest step that makes the gate guard something real.
+**Needs Rees's OK.** Pilot starts around 2027-01-04 (music; scheduler nudges capped at 3/week). The smallest step that makes the gate guard something real.
 
-- Every Kairos music nudge passes the gate before it's sent, and the decision is logged. No path around the gate. Templated nudges keep strategy labels honest by construction.
+- Every scheduled music nudge passes the gate before it's sent, and the decision is logged. No path around the gate. Templated nudges keep strategy labels honest by construction.
 - **A real revoke.** A command or phrase that revokes at once, wherever Rees is (the proven power has to exist in his life, not just the model).
 - **A crude drift measure (ĉ).** E.g. a short monthly check: "do past-you's reasons for this record still feel like yours?" (0–10). Without it the gate is fed made-up numbers.
 - **A teach-back scorer** that isn't the daemon (a separate model call or Rees's own check), so A7 is real.
@@ -117,5 +117,5 @@ After phase 1A plus the first C3 results: proven safety and powers for gated nud
 ## Related
 
 - [Diagrams](diagrams.md) (architecture, proof map)
-- [HANDOFF.md](../HANDOFF.md), [ADR 0001](adr/0001-certificate-shape.md), [ADR 0002](adr/0002-architecture.md), [ADR 0003](adr/0003-gate-in-otto.md)
+- [ADR 0001](adr/0001-certificate-shape.md), [ADR 0002](adr/0002-architecture.md), [ADR 0003](adr/0003-gate-in-otto.md)
 - [Philosophical spec](../spec/philosophical-spec.md) (candidate additions sections)

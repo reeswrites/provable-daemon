@@ -137,7 +137,7 @@ Scope: music (a **growth edge** for Rees). Parameters: `f(c) = c`, `β_min = 0.7
 
 **Honest labels.** The proofs check the action's *declared* strategy. If the LLM mislabels a manipulative line as "suggest-with-reason", the proof still passes. Needs an independent classifier and audits (measurable, not provable).
 
-## 7. Plugging into multi-agent-rules
+## 7. Plugging into collective-pleasure
 
 (Couldn't read the repo README from here; based on its description: proof-gated rule search, bisimulation for measuring LLM agent deviation.)
 
@@ -156,4 +156,4 @@ Scope: music (a **growth edge** for Rees). Parameters: `f(c) = c`, `β_min = 0.7
 ## Related notes
 
 - [Glossary (draft)](glossary.md)
-- Repo: [multi-agent-rules](https://github.com/reeswrites/collective-pleasure)
+- Repo: [collective-pleasure](https://github.com/reeswrites/collective-pleasure)
