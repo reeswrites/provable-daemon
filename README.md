@@ -100,3 +100,7 @@ The thinking starts in Rees's private notes; stable versions land here ([ADR 000
 ## Related
 
 - [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure): the multi-agent side (formerly multi-agent-rules).
+
+## License
+
+Code (`daemon/`, `policies/`, `scripts/`, the TLA+ files): [MIT](LICENSE). Writing (every `.md` file): [CC BY 4.0](LICENSE-docs).

@@ -1,0 +1,15 @@
+Copyright (c) 2026 Rees (github.com/reeswrites)
+
+The prose documents in this repository (every .md file: the specs, glossary,
+ADRs, roadmap, assurance case, evidence designs and diagrams) are licensed
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You may share and adapt them for any purpose, including commercially, as long
+as you give appropriate credit, link to the license, and say whether you made
+changes.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution suggestion: "Provable daemon, by Rees (github.com/reeswrites/provable-daemon), CC BY 4.0".
+
+Code is licensed separately under MIT; see LICENSE.
