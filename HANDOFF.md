@@ -43,6 +43,7 @@ Updated 2026-12-03 evening (Claude Code). Pushed to [reeswrites/provable-daemon]
   - TLA+ model of the temporal rules (`spec/formal/`), TLC: 9 properties hold over 78,608 states; the red-team config (naive T15) is refuted in 4 steps.
 - Permissions vs protections is built in all three as a draft; Rees hasn't formally signed off.
 - Telepathy revisited (Dec 3 night) is in the prose spec on Notion and here as candidate theses; ADR 0002 lists provenance-carrying generation as open.
+- The plan from here is [docs/roadmap.md](docs/roadmap.md) (phases 1–7, decisions waiting on Rees), mirrored on the Notion project page. Phase 1 (define deception) has a seed definition from Rees in the prose spec.
 - Not done: the method test (warm-started formal search vs plain drafting), estimating daemon-caused vs natural drift, Cedar's SMT analyzer (needs the Rust CLI).
 
 ## Constraints (Rees's preferences)
