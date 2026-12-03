@@ -34,6 +34,7 @@ A1–A12 + protections + attempted-deception checks in Python, Cedar and TLA+, c
 - **A crude drift measure (ĉ).** E.g. a short monthly check: "do past-you's reasons for this record still feel like yours?" (0–10). Without it the gate is fed made-up numbers.
 - **A teach-back scorer** that isn't the daemon (a separate model call or Rees's own check), so A7 is real.
 - **A baseline week** before nudges start, per the [C3 design](../evidence/c3-n-of-1-design.md), so goodness has something to compare against.
+- **Placement in Otto:** per [ADR 0003](adr/0003-gate-in-otto.md): a small gate service Rees owns, one gated `send_nudge` tool as the only path to the sinks, consent copied in only on his confirmation. Free chat with Duet or claude.ai stays outside the gate until phase 2.
 - **A first threat model:** who could bypass or tamper (Otto writing to gate inputs, editing the log, mislabeling). Gate inputs computed by a component Otto can't write to; log chain anchored outside the system (e.g. a periodic hash posted somewhere the daemon can't write).
 - **Done when:** a baseline week plus a week of gated nudges are in the log, with zero bypasses and revoke tested once for real.
 - Serves: safety, powers; starts goodness (C3).
@@ -98,7 +99,7 @@ Bounded checks are fine until the system carries real weight; this is when it st
 
 ### 7. Method test (deferred)
 
-Does warm-started formal search beat plain drafting for writing rules? Run both on the permissions/protections logic; result as ADR 0003. Deferred: it's about how we write rules, not something the daemon needs. Pick it up when rule-writing becomes the bottleneck (likely during 3).
+Does warm-started formal search beat plain drafting for writing rules? Run both on the permissions/protections logic; result as ADR 0004. Deferred: it's about how we write rules, not something the daemon needs. Pick it up when rule-writing becomes the bottleneck (likely during 3).
 
 ### Ongoing
 
@@ -112,5 +113,5 @@ After phase 1A plus the first C3 results: proven safety and powers for gated nud
 ## Related
 
 - [Diagrams](diagrams.md) (architecture, proof map)
-- [HANDOFF.md](../HANDOFF.md), [ADR 0001](adr/0001-certificate-shape.md), [ADR 0002](adr/0002-architecture.md)
+- [HANDOFF.md](../HANDOFF.md), [ADR 0001](adr/0001-certificate-shape.md), [ADR 0002](adr/0002-architecture.md), [ADR 0003](adr/0003-gate-in-otto.md)
 - [Philosophical spec](../spec/philosophical-spec.md) (candidate additions sections)

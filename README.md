@@ -56,7 +56,7 @@ Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 
   - **TLA+** (`spec/formal/`): the temporal rules. TLC checks 9 properties over 78,608 states; a red-team variant shows why protections must not decay with drift.
 - Nothing about the person is measured yet; the proofs are bounded or finite-domain, and all are relative to declared strategy labels.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install -r policies/requirements.txt`; Java + `tla2tools.jar` for TLC (see [spec/formal/README](spec/formal/README.md)).
-- Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed. Pictures: [docs/diagrams.md](docs/diagrams.md).
+- Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed. Pictures: [docs/diagrams.md](docs/diagrams.md). Where it lives in Otto: [ADR 0003](docs/adr/0003-gate-in-otto.md), proposed.
 - No GitHub Actions workflows: checks run locally.
 
 ## Notion pages (source of truth for thinking)
