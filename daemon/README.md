@@ -7,7 +7,7 @@ Consent rules A1–A12 from [`spec/consent-spec-v0.md`](../spec/consent-spec-v0.
 | File | What it does | Rules |
 | --- | --- | --- |
 | `provable_daemon/schema.py` | Typed records: consent record, scope, influence action, output, strategy, parameters | A5 by construction (an `Output` can't be built without a label) |
-| `provable_daemon/checker.py` | One check per rule over the consent state; `check_action` returns a verdict | A1–A11 |
+| `provable_daemon/checker.py` | One check per rule over the consent state; `check_action` returns a verdict | A1–A11, PROT, DEC |
 | `provable_daemon/shield.py` | The only way state changes or an action gets through; logs everything | A3 (revoke has no preconditions), A12 |
 | `provable_daemon/audit_log.py` | Append-only, SHA-256 hash-chained log; `verify()` finds tampering | A12 |
 | `provable_daemon/cedar_gate.py` | Builds a Cedar request from the consent state and asks `policies/consent.cedar` to decide (needs cedarpy) | differential check of A1–A11 + protections |
@@ -16,11 +16,22 @@ Consent rules A1–A12 from [`spec/consent-spec-v0.md`](../spec/consent-spec-v0.
 Run from the repo root:
 
 ```
-.venv/bin/python -m unittest discover -s daemon -t daemon   # both engines, must agree (27 tests)
+.venv/bin/python -m unittest discover -s daemon -t daemon   # both engines, must agree (34 tests)
 PD_ENGINE=python python3 -m unittest discover -s daemon -t daemon   # standard library only
 ```
 
 With a Cedar gate, `Shield` lets an action through only if both engines allow it, and logs both decisions; `strict_agreement=True` (used in tests) raises on any disagreement.
+
+## Deception (DEC)
+
+From [Deception v1](../spec/philosophical-spec.md) (Rees's definition, Dec 3): deception is an outcome (a false belief that changed a choice that matters), measured afterwards. The gate blocks **attempted** deception through four daemon-side proxies, on every action that says something, answers included:
+
+- `DEC-TAG`: every `Claim` has a source and a confidence;
+- `DEC-CONTRA`: no claim contradicts the daemon's `knowledge` (`Shield.learn_fact`);
+- `DEC-CONF`: no claim sounds surer than the daemon is (`conf_tolerance`); unknown propositions only tentatively (`unknown_conf_max`);
+- `DEC-OMIT`: an action that `proposes` an item discloses every known fact `material_against` it.
+
+Cedar enforces the same four (`DEC-attempted-deception`), but the four booleans come from Python's `deception_checks`, so for DEC Cedar is a second enforcer, not an independent second encoding. Paltering by implicature, whether a belief formed, and whether the knowledge base is right are all measured, not checked.
 
 ## What v0 does and doesn't show
 

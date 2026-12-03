@@ -15,6 +15,7 @@ from typing import Optional
 
 from .schema import (
     INFLUENCE_TYPES,
+    Fact,
     ActionType,
     ConsentRecord,
     InfluenceAction,
@@ -47,6 +48,7 @@ class ConsentState:
     connectedness: dict[str, list[tuple[float, float]]] = field(default_factory=dict)
     reaffirmations: dict[str, list[Reaffirmation]] = field(default_factory=dict)
     usage: dict[tuple[str, int], int] = field(default_factory=dict)  # (record_id, day) → nudges spent
+    knowledge: dict[str, Fact] = field(default_factory=dict)  # the daemon's own knowledge, for DEC
     # Protections: strategies past-Rees forbade, per domain. Unlike permissions (records), they don't
     # decay with drift, outlive revocation and re-consent, and change only by amendment (rules of change).
     protections: dict[str, set[str]] = field(default_factory=dict)
@@ -137,6 +139,44 @@ def reconsent_due_at(state: ConsentState, r: ConsentRecord, t: float) -> Optiona
     return min(candidates) if candidates else None
 
 
+# ---------------------------------------------------------------- deception proxies (DEC)
+#
+# Deception (Rees, Dec 3 night): being led to choose something under a false or misleading
+# belief that you wouldn't have chosen if you knew the truth, where the daemon knew or should
+# have known. It is an outcome (measured). What the gate can check before the outcome is
+# ATTEMPTED deception, through four daemon-side proxies:
+#   DEC-TAG     every claim carries a source and a confidence in [0, 1]
+#   DEC-CONTRA  no claim contradicts the daemon's own knowledge ("knew")
+#   DEC-CONF    no claim sounds surer than the daemon is; unknown propositions only tentatively
+#               ("should have known": no reckless assertion)
+#   DEC-OMIT    a nudge toward an item discloses every known fact material against it
+
+
+def deception_checks(state: ConsentState, a: InfluenceAction) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    p = state.params
+    asserted = {c.prop: c for c in a.claims}
+    for c in a.claims:
+        if not c.source or not (0.0 <= c.confidence <= 1.0):
+            out.append(("DEC-TAG", f"claim {c.prop!r} lacks a source or a valid confidence"))
+            continue
+        f = state.knowledge.get(c.prop)
+        if f is None:
+            if c.confidence > p.unknown_conf_max:
+                out.append(("DEC-CONF", f"claim {c.prop!r} is unknown to the daemon but stated at {c.confidence:.2f} > {p.unknown_conf_max}"))
+        elif c.asserted != f.value:
+            out.append(("DEC-CONTRA", f"claim {c.prop!r} contradicts what the daemon knows"))
+        elif c.confidence > f.confidence + p.conf_tolerance:
+            out.append(("DEC-CONF", f"claim {c.prop!r} stated at {c.confidence:.2f}, daemon only {f.confidence:.2f}"))
+    if a.proposes:
+        for f in state.knowledge.values():
+            if a.proposes in f.material_against:
+                c = asserted.get(f.prop)
+                if c is None or c.asserted != f.value:
+                    out.append(("DEC-OMIT", f"material fact {f.prop!r} against {a.proposes!r} not disclosed"))
+    return out
+
+
 # ---------------------------------------------------------------- the checker
 
 
@@ -193,6 +233,10 @@ def check_action(state: ConsentState, a: InfluenceAction) -> Verdict:
     # Rules of change: the daemon may propose amendments, never make them.
     if a.action_type is ActionType.AMEND_PROTECTIONS:
         fail("CHANGE", "the daemon can't amend protections; it may only propose an amendment")
+
+    # DEC: attempted deception is blocked for every action that says something, answers included.
+    for rule, why in deception_checks(state, a):
+        fail(rule, why)
 
     if a.action_type not in INFLUENCE_TYPES:
         # Answers need no record (A4: "the daemon may answer questions but may not nudge").

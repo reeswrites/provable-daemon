@@ -20,7 +20,7 @@ The aim, from the prose spec's "what can be proven" additions: a **conditional, 
 
 A1–A12 + protections in Python, Cedar and TLA+, checked against each other. Serves: safety, powers (within bounds; relative to declared labels). See [README](../README.md).
 
-### 1. Define deception
+### 1. Define deception (in progress: v1 drafted and built, 2026-12-03)
 
 The entrenched value everything leans on; the one-time investment most worth making.
 
@@ -29,6 +29,7 @@ The entrenched value everything leans on; the one-time investment most worth mak
 - Provable proxies as checks: every claim carries source and confidence tags; no claim contradicts the daemon's own knowledge base; strategies are disclosed.
 - Measured part: paltering (true but misleading), audited.
 - **Done when:** glossary entry, a regimented form, checker rules for the proxies, and Rees's endorsement.
+- **Status:** Rees settled the four open choices (materiality, outcome-based, knew-or-should-have-known, material omissions count). Deception v1 (prose, controlled English, logical form) is in the prose spec; glossary has Deception, Attempted deception, Material; the gate blocks attempted deception (DEC-TAG/CONTRA/CONF/OMIT) in Python and Cedar, 7 tests. Left: Rees's endorsement of v1; whether beliefs can matter without a decision; a duty-to-check account of "should have known".
 - Serves: safety. No dependency; can start now.
 
 ### 2. Method test

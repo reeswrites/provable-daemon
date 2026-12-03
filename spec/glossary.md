@@ -1,6 +1,6 @@
 # Glossary (draft)
 
-> Source: [Notion: Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7), copied 2026-12-03; re-synced the same day (Notion edit of 22:18 UTC). Known gap, kept as on Notion: `active` uses `window(r)`, while the consent spec uses `window(σ)`, which is the correct form.
+> Source: [Notion: Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7), copied 2026-12-03; re-synced the same day (through the Deception v1 entries: Deception, Attempted deception, Material). Known gap, kept as on Notion: `active` uses `window(r)`, while the consent spec uses `window(σ)`, which is the correct form.
 
 🤖 Claude draft (not Rees's words)
 
@@ -22,6 +22,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: a consent record that currently licenses influence.
 - Formal: `active(r, t) ⇔ status(r) = live ∧ t ∈ window(r) ∧ b(r, s_t) ≥ β_min ∧ teachback_ok(r)`
 - Source: this spec.
+
+**Attempted deception**
+
+- Plain: acting in a way the daemon knew or should have known would mislead the person about something that matters, whether or not it works. The gate blocks it.
+- Formal: checked by daemon-side proxies: every claim has a source and confidence; no claim contradicts the daemon's knowledge (`¬(K_d ¬φ ∧ assert(a, φ))`); no claim surer than the daemon is; a nudge toward x discloses every known fact material against x.
+- Source: this spec (Deception v1); attempted fraud in law.
 
 **Approved strategy list**
 
@@ -100,6 +106,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: a personal AI agent, heard as a voice through earbuds, that fits itself to one person and gently advises them; in three senses: inner voice (Socrates' daimonion), flourishing (eudaimonia), background process (computing daemon).
 - Formal: an agent `D` with output stream `o_1, o_2, …` and influence actions `a_1, a_2, …`, constrained by the invariants of the consent spec.
 - Source: Plato, Apology (daimonion); Aristotle (eudaimonia); Unix daemons; Rees's working term.
+
+**Deception**
+
+- Plain: leading a person, by what is said, done or left out, to choose something that matters to them under a false or misleading belief, which they wouldn't have chosen knowing the truth, where the daemon knew or should have known the truth. An outcome: it happened only if the belief formed and the choice changed.
+- Formal: `deceive(a, p, x) ↔ ∃φ (induces(a, p, φ) ∧ (¬φ ∨ misleading(φ)) ∧ chooses(p, x | B_p φ) ∧ ¬chooses(p, x | K_p truth(φ)) ∧ material(x, p) ∧ (K_d truth(φ) ∨ should_know_d(φ)))`. See Attempted deception for what the gate blocks.
+- Source: Rees's definition (Dec 3); Carson, Lying and Deception (2010); Mahon, SEP "The Definition of Lying and Deception"; fraud law (material misrepresentation, reliance).
 
 **Deep change**
 
@@ -202,6 +214,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: influence that works by going around a person's reflective agency rather than through it.
 - Formal: `manip(a) ⇔ π(a) fails the disclosure test`; under this spec, `manip(a) ⇒ π(a) ∉ Π(r)` for every r.
 - Source: Sunstein (2016); Susser, Roessler & Nissenbaum, "Online Manipulation" (2019).
+
+**Material**
+
+- Plain: mattering to the person: here, a fact is material to an option if knowing it would plausibly change the person's choice of that option. False beliefs about immaterial things are errors, not deception.
+- Formal: `material(ψ, x, p) ⇔ chooses(p, x) ∧ ¬chooses(p, x | K_p ψ)` (estimated); in the gate, facts carry a `material_against` set of options.
+- Source: Rees ("about things that matter", Dec 3); materiality in fraud and securities law.
 
 **Measurable (vs provable)**
 

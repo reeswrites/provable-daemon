@@ -38,12 +38,12 @@ Updated 2026-12-03 evening (Claude Code). Pushed to [reeswrites/provable-daemon]
 
 - Tasks 1–3 are done. The prose spec is synced, including the evening's "Candidate additions" section. The glossary is synced. [ADR 0002](docs/adr/0002-architecture.md) is written.
 - Task 4 is done, fast path included:
-  - Python checker + shield + hash-chained log (`daemon/`), 27 tests;
+  - Python checker + shield + hash-chained log (`daemon/`), 34 tests;
   - Cedar policies for permissions and protections (`policies/`), run alongside Python on every test (must agree) and checked exhaustively over a finite domain (`policies/analyze.py`, 221,184 requests);
   - TLA+ model of the temporal rules (`spec/formal/`), TLC: 9 properties hold over 78,608 states; the red-team config (naive T15) is refuted in 4 steps.
 - Permissions vs protections is built in all three as a draft; Rees hasn't formally signed off.
 - Telepathy revisited (Dec 3 night) is in the prose spec on Notion and here as candidate theses; ADR 0002 lists provenance-carrying generation as open.
-- The plan from here is [docs/roadmap.md](docs/roadmap.md) (phases 1–7, decisions waiting on Rees), mirrored on the Notion project page. Phase 1 (define deception) has a seed definition from Rees in the prose spec.
+- The plan from here is [docs/roadmap.md](docs/roadmap.md) (phases 1–7, decisions waiting on Rees), mirrored on the Notion project page. Phase 1 (define deception) is in progress: Deception v1 is drafted from Rees's choices and the gate blocks attempted deception (DEC); it needs his endorsement.
 - Not done: the method test (warm-started formal search vs plain drafting), estimating daemon-caused vs natural drift, Cedar's SMT analyzer (needs the Rust CLI).
 
 ## Constraints (Rees's preferences)

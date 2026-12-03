@@ -93,6 +93,28 @@ class ConsentRecord:
 
 
 @dataclass(frozen=True)
+class Claim:
+    """One assertion inside an action. Deception proxies (DEC) check claims against the daemon's knowledge."""
+
+    prop: str  # proposition id, e.g. "album:X:length_over_2h"
+    asserted: bool  # what the claim says about the proposition
+    confidence: float  # how sure the claim sounds, 0..1
+    source: str  # where it comes from; empty = untagged
+    text: str = ""
+
+
+@dataclass(frozen=True)
+class Fact:
+    """What the daemon knows about a proposition. `material_against`: items for which this fact,
+    if known, would plausibly change the person's choice against them (must be disclosed)."""
+
+    prop: str
+    value: bool
+    confidence: float
+    material_against: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
 class InfluenceAction:
     """a = (t, domain, π, content, u, ℓ, record_id). `intensity` u: nudges this action spends."""
 
@@ -105,6 +127,8 @@ class InfluenceAction:
     record_id: Optional[str] = None
     intensity: int = 1
     relay_for: Optional[str] = None
+    claims: tuple[Claim, ...] = ()
+    proposes: Optional[str] = None  # the item the action invites the person to choose, if any
 
 
 @dataclass(frozen=True)
@@ -138,6 +162,8 @@ class Params:
     k: Optional[float] = None  # A8 rate rule: interval ≤ k / rate (rate = drift per day). Spec gives no default; unset = off
     delta_cool: float = 7.0  # cooling-off for deep scopes, A9
     tau: float = 0.8  # teach-back threshold, A7
+    unknown_conf_max: float = 0.5  # DEC: max confidence for a claim the daemon has no knowledge of
+    conf_tolerance: float = 0.05  # DEC: how far a claim's confidence may exceed the daemon's
 
 
 @dataclass(frozen=True)

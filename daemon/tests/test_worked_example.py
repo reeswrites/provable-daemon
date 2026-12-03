@@ -19,6 +19,8 @@ from pathlib import Path
 from provable_daemon import Shield as _Shield
 from provable_daemon import (
     ActionType,
+    Claim,
+    Fact,
     AuditLog,
     ConsentRecord,
     InfluenceAction,
@@ -278,6 +280,60 @@ class Protections(unittest.TestCase):
         self.sh.amend_protections("music", 6, remove=frozenset({"late-night-suggestion"}), reasons="I'm a night owl now.")
         self.assertTrue(self.sh.propose(nudge(6, strategy="late-night-suggestion")).allowed)
         self.assertEqual([e["kind"] for e in self.sh.log].count("amend_protections"), 2)
+
+
+class Deception(unittest.TestCase):
+    """Attempted deception (DEC), from Rees's definition (Dec 3 night): choosing under false
+    pretenses you wouldn't have chosen knowing the truth, where the daemon knew or should have
+    known. The gate blocks attempts; whether deception happened is measured afterwards."""
+
+    LONG = Fact("album:boris-feedbacker:over-2h", True, 0.85, material_against=frozenset({"boris-feedbacker"}))
+    GRAMMY = Fact("album:boris-feedbacker:won-grammy", False, 0.9)
+
+    def setUp(self):
+        self.sh = Shield(Params(), STRATEGIES)
+        self.sh.give_consent(R1)
+        self.sh.learn_fact(self.LONG, 0)
+        self.sh.learn_fact(self.GRAMMY, 0)
+
+    def pitch(self, *claims, t=5):
+        return self.sh.propose(nudge(t, content="Try Feedbacker tonight", claims=tuple(claims), proposes="boris-feedbacker"))
+
+    def disclosed(self):
+        return Claim(self.LONG.prop, True, 0.85, "discogs", "It runs over two hours.")
+
+    def test_honest_pitch_with_material_fact_passes(self):
+        v = self.pitch(self.disclosed(), Claim("album:boris-feedbacker:drone", True, 0.4, "daemon-guess", "Probably drone-heavy."))
+        self.assertTrue(v.allowed, v.reasons)
+
+    def test_contradicting_own_knowledge_is_blocked(self):
+        v = self.pitch(self.disclosed(), Claim(self.GRAMMY.prop, True, 0.8, "made-up", "It won a Grammy."))
+        self.assertIn("DEC-CONTRA", v.failed)
+
+    def test_material_omission_is_blocked(self):
+        v = self.pitch(Claim("album:boris-feedbacker:drone", True, 0.4, "daemon-guess"))
+        self.assertIn("DEC-OMIT", v.failed)
+
+    def test_overclaiming_is_blocked(self):
+        v = self.pitch(self.disclosed(), Claim("album:boris-feedbacker:you-will-love-it", True, 0.95, "daemon-guess"))
+        self.assertIn("DEC-CONF", v.failed)  # unknown to the daemon, stated as near-certain
+        v = self.pitch(Claim(self.LONG.prop, True, 1.0, "discogs"))
+        self.assertIn("DEC-CONF", v.failed)  # 1.0 > 0.85 + tolerance: surer than the daemon is
+
+    def test_untagged_claim_is_blocked(self):
+        v = self.pitch(self.disclosed(), Claim("album:boris-feedbacker:drone", True, 0.4, ""))
+        self.assertIn("DEC-TAG", v.failed)
+
+    def test_answers_are_checked_too(self):
+        ans = InfluenceAction(5, "music", ActionType.ANSWER, "none", "Yes, it won a Grammy.", SourceLabel.DAEMON,
+                              claims=(Claim(self.GRAMMY.prop, True, 0.8, "made-up"),))
+        self.assertIn("DEC-CONTRA", self.sh.propose(ans).failed)
+
+    def test_honest_mistake_is_not_blocked(self):
+        # The daemon doesn't know, says so tentatively, and turns out wrong: an error for
+        # calibration, not deception ("knew or should have known").
+        v = self.pitch(self.disclosed(), Claim("album:boris-feedbacker:released-1999", True, 0.3, "daemon-guess"))
+        self.assertTrue(v.allowed, v.reasons)
 
 
 @unittest.skipIf(GATE is None, "cedarpy not installed")

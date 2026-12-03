@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 from .audit_log import AuditLog
 from .checker import ConsentState, Reaffirmation, check_action, check_record
-from .schema import ConsentRecord, InfluenceAction, Output, Params, RecordStatus, Strategy, Verdict
+from .schema import ConsentRecord, Fact, InfluenceAction, Output, Params, RecordStatus, Strategy, Verdict
 
 
 def _jsonable(x: Any) -> Any:
@@ -94,6 +94,11 @@ class Shield:
         prot |= set(add)
         prot -= set(remove)
         self.log.append("amend_protections", {"domain": domain, "t": t, "add": sorted(add), "remove": sorted(remove), "reasons": reasons, "by": "person"})
+
+    def learn_fact(self, fact: "Fact", t: float) -> None:
+        """Add to the daemon's knowledge (what DEC checks claims against). Logged."""
+        self.state.knowledge[fact.prop] = fact
+        self.log.append("fact", {"t": t, **_jsonable(asdict(fact))})
 
     # ------------------------------------------------------------ actions and outputs
 

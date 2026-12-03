@@ -50,7 +50,7 @@ The spec is written prose first, then reduced: philosophical prose → controlle
 Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 Claude draft (not Rees's words)") except quoted words attributed to Rees.
 
 - v0 is built, in three independent encodings:
-  - **Python** (`daemon/`): A1–A12 plus protections, a shield and a hash-chained log. 27 tests from the consent spec's worked example: `.venv/bin/python -m unittest discover -s daemon -t daemon`.
+  - **Python** (`daemon/`): A1–A12, protections and attempted-deception checks, a shield and a hash-chained log. 34 tests from the consent spec's worked example: `.venv/bin/python -m unittest discover -s daemon -t daemon`.
   - **Cedar** (`policies/`): permissions and protections. The tests run every action through both Python and Cedar and fail on any disagreement. `policies/analyze.py` checks the entrenched properties over all 221,184 requests in a finite domain.
   - **TLA+** (`spec/formal/`): the temporal rules. TLC checks 9 properties over 78,608 states; a red-team variant shows why protections must not decay with drift.
 - Nothing about the person is measured yet; the proofs are bounded or finite-domain, and all are relative to declared strategy labels.
@@ -60,6 +60,8 @@ Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 
 
 ## Notion pages (source of truth for thinking)
 
+These live in Rees's private Notion workspace, so the links only open for him. Everything that matters is mirrored in this repo: the prose spec, glossary and consent spec under `spec/`, the C3 design under `evidence/`, prior work under `docs/`.
+
 - [Provable daemon (project page)](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
 - [Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba)
 - [Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7)
@@ -68,4 +70,4 @@ Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 
 - [Prior work and novelty check](https://www.notion.so/42b3f93ca2bc81568337c6ea3f222b06)
 - [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d) (origin note; assurance case draft)
 
-Related repo: [reeswrites/multi-agent-rules](https://github.com/reeswrites/multi-agent-rules) (the multi-agent side).
+Related repo: [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure) (formerly multi-agent-rules) (the multi-agent side).

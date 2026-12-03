@@ -19,4 +19,4 @@ Background: tulpamancy (Veissière 2015 ethnography: tulpamancers mostly report 
 - C1, C2: [`spec/consent-spec-v0.md`](../spec/consent-spec-v0.md) (rules), `proofs/` (later)
 - C3: [`evidence/c3-n-of-1-design.md`](../evidence/c3-n-of-1-design.md)
 - C4: not yet drafted
-- C5: [reeswrites/multi-agent-rules](https://github.com/reeswrites/multi-agent-rules)
+- C5: [reeswrites/multi-agent-rules](https://github.com/reeswrites/collective-pleasure)

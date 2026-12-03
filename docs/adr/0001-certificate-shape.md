@@ -34,7 +34,7 @@ The Provable daemon project asks what has to be proven or measured to show that 
    - Personal: it is about one daemon and one person.
    - Expiring: the person changes, so consent weakens with distance. **Renewal = re-consent.**
 
-5. **Related repo:** [reeswrites/multi-agent-rules](https://github.com/reeswrites/multi-agent-rules) holds the multi-agent side (daemons interacting, claim C5).
+5. **Related repo:** [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure) (formerly multi-agent-rules) holds the multi-agent side (daemons interacting, claim C5).
 
 ## Precedents
 

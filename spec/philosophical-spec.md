@@ -1,6 +1,6 @@
 # Philosophical spec v0 (prose)
 
-> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced the same night, through "what can be proven" and the first deception definition). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
+> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced the same night, through "Deception v1"). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
 
 🤖 Claude draft (not Rees's words). Rees's own words are quoted and marked.
 
@@ -421,6 +421,53 @@ Rees's words: "deception as something like being conveinved to choose an option 
 - **Open 2: failed attempts.** If the person would have chosen the same anyway, nothing counts as deception, though the attempt should still be blocked. Option: forbid deceptive acts (attempts) separately from counting deceptions (outcomes).
 - **Open 3: intent.** An honest mistake can also produce a false belief and a changed choice. Intent can't be proven for a model, so the provable proxy is knowledge-based: no assertion that contradicts what the daemon knows or should have known; source and confidence tags on every claim.
 - **Status: Rees** (his definition); notes are Claude proposals.
+
+## Deception v1 (Dec 3, night; roadmap phase 1)
+
+Rees's choices on the four open questions, his words: materiality, "i think its about being decived about things that matter if im decived that blarf is blergh and that isnt true that doesnt seem ot matter ro me? idk"; outcomes, "what do people say? im incliubed to say outcomes but idk"; intent, "Knew or should have known"; omission, "Material omissions count".
+
+🤖 Claude draft (not Rees's words) below, built from those choices.
+
+**Prose.** The daemon deceives a person when, by what it says, does or leaves out, the person comes to choose something that matters to them under a false or misleading belief, would not have chosen it had they known the truth, and the daemon knew or should have known the truth. Deception is an outcome: it happened only if the belief formed and the choice changed. Attempted deception is acting in a way the daemon knew or should have known would mislead about something that matters; the gate blocks it whatever the outcome. False beliefs about things that don't matter are errors, corrected and counted in calibration, not deception. Honest mistakes (the daemon didn't know and couldn't reasonably have known) are errors too.
+
+**Why outcome-based (answering "what do people say?").** In philosophy (Carson 2010; Mahon, SEP "The Definition of Lying and Deception") "deceive" is a success term, like "convince": it requires that a false belief actually formed. A failed attempt is attempted deception, still wrong. Lying differs: a lie is a lie even if no one believes it. Fraud law similarly requires material misrepresentation plus reliance, while attempted fraud is still an offence. So: define deception by outcome (Rees's inclination), forbid attempts separately (the gate must decide before the outcome is known).
+
+**Controlled English.**
+
+- For every action a by the daemon, every person-stage p, and every option x:
+- a deceives p into x if and only if:
+- a leads p, by assertion, act or omission, to hold a belief φ that is false or misleading;
+- p chooses x while holding φ;
+- p would not choose x if p knew the truth about φ;
+- x matters to p;
+- and the daemon knew, or should have known, the truth about φ.
+- a is attempted deception if and only if the daemon knew, or should have known, that a would lead p to a false or misleading belief about something that matters.
+- The gate blocks every attempted deception.
+
+**Logical form** (K_d = what the daemon knows; B_p = what p believes):
+
+```
+deceive(a, p, x) ↔ ∃φ ( induces(a, p, φ) ∧ (¬φ ∨ misleading(φ))
+                      ∧ chooses(p, x | B_p φ)
+                      ∧ ¬chooses(p, x | K_p truth(φ))
+                      ∧ material(x, p)
+                      ∧ (K_d truth(φ) ∨ should_know_d(φ)) )
+attempt(a) ↔ ∃φ ( (K_d ∨ should_know_d) [a induces a false or misleading B_p φ] ∧ material(φ, p) )
+G ¬(allowed(a) ∧ attempt(a))      -- relative to the proxies below
+```
+
+**What's provable (daemon side; built into the gate as DEC).**
+
+- DEC-TAG: every claim carries a source and a confidence.
+- DEC-CONTRA (knew): no claim contradicts the daemon's own knowledge: ¬(K_d ¬φ ∧ assert(a, φ)).
+- DEC-CONF (should have known; no recklessness): no claim sounds surer than the daemon is; claims about what it doesn't know are stated only tentatively.
+- DEC-OMIT (material omission): a nudge toward x discloses every fact the daemon knows that is material against x.
+
+**What's measured (person side).** Whether the belief formed and changed the choice (reveal the truth afterwards and ask whether the choice would stand); paltering through implicature (true claims that mislead); whether the daemon's knowledge is right; whether a fact really is material.
+
+**Open.** Can a belief matter without any decision (beliefs about oneself or a friend)? For now materiality is tied to choices. "Should have known" is approximated by the confidence rule; a fuller account needs a duty-to-check (what the daemon should have looked up).
+
+**Status:** the four choices are **Rees**'s; the formalization and proxies are **Claude** proposals.
 
 ## 6. Related notes
 

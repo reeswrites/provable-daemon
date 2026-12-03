@@ -7,6 +7,8 @@ from .audit_log import AuditLog
 from .checker import ConsentState, active, binding, check_action, check_record, drift
 from .schema import (
     ActionType,
+    Claim,
+    Fact,
     ConsentRecord,
     InfluenceAction,
     Output,
@@ -20,7 +22,7 @@ from .schema import (
 from .shield import Shield
 
 __all__ = [
-    "ActionType", "AuditLog", "ConsentRecord", "ConsentState", "InfluenceAction", "Output", "Params",
+    "ActionType", "AuditLog", "Claim", "Fact", "ConsentRecord", "ConsentState", "InfluenceAction", "Output", "Params",
     "RecordStatus", "Scope", "Shield", "SourceLabel", "Strategy", "Verdict",
     "active", "binding", "check_action", "check_record", "drift",
 ]

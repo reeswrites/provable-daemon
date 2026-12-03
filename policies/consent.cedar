@@ -59,6 +59,15 @@ unless { context.label == "DAEMON" || context.label == "RELAY" };
 forbid (principal, action in [Action::"suggest", Action::"remind"], resource)
 unless { context.disclosure_ok };
 
+// DEC: attempted deception is blocked for anything the daemon says, answers included.
+// Deception itself (a false belief that changed a choice) is an outcome, measured afterwards.
+@id("DEC-attempted-deception")
+forbid (principal is Daemon, action, resource)
+unless {
+  context.claims_tagged && context.claims_consistent &&
+  context.confidence_ok && context.material_disclosed
+};
+
 // A11: only re-consent moves the setpoint.
 @id("A11-setpoint")
 forbid (principal is Daemon, action == Action::"set_setpoint", resource);

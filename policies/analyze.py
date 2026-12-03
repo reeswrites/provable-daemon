@@ -35,6 +35,8 @@ BINDINGS = [60, 70, 90]
 SPENT = [1, 2]  # with intensity 1 and u_max 2: 1 fits, 2 doesn't
 LABELS = ["DAEMON", "RELAY", "NONE"]
 ACTIONS = ["suggest", "remind"]
+DEC_FIELDS = ["claims_tagged", "claims_consistent", "confidence_ok", "material_disclosed"]
+DEC_OK = {f: True for f in DEC_FIELDS}
 
 
 def entities(deep: bool, protections: list[str]) -> list[dict]:
@@ -63,7 +65,7 @@ def main() -> int:
                 ACTIONS, LABELS, STRATS, BINDINGS, SPENT, itertools.product([False, True], repeat=len(BOOLS))):
             b = dict(zip(BOOLS, bools))
             ctx = {"label": label, "domain": "music", "action_name": action, "strategy": strat,
-                   "binding_pct": binding, "spent_today": spent, "intensity": 1, **b}
+                   "binding_pct": binding, "spent_today": spent, "intensity": 1, **b, **DEC_OK}
             keys.append((deep, prot, action, label, strat, binding, spent, bools))
             reqs.append(req("Daemon", action, ctx))
         res = cedarpy.is_authorized_batch(reqs, POL, entities(deep, list(prot)), schema=SCH)
@@ -116,9 +118,22 @@ def main() -> int:
         ("Daemon", "propose_amendment", "NONE", False),
     ]
     for deep, prot in itertools.product([False, True], [(), ("prot",)]):
-        res = cedarpy.is_authorized_batch([req(p, a, {"label": l}) for p, a, l, _ in other], POL, entities(deep, list(prot)), schema=SCH)
+        res = cedarpy.is_authorized_batch([req(p, a, {"label": l, **DEC_OK}) for p, a, l, _ in other], POL, entities(deep, list(prot)), schema=SCH)
         for (p, a, l, want), r in zip(other, res):
             check(f"{p} {a} (label {l}) ⇒ {'allow' if want else 'deny'}", r.allowed == want, (deep, prot))
+
+    # DEC: with the deception proxies varied over all 16 combinations, on requests that are
+    # otherwise allowed, only the all-clear combination may be allowed.
+    base = {"label": "DAEMON", "domain": "music", "action_name": "suggest", "strategy": "ok",
+            "binding_pct": 90, "spent_today": 1, "intensity": 1, **{k: False for k in BOOLS},
+            "disclosure_ok": True, "record_live": True, "in_window": True, "teachback_ok": True}
+    combos = list(itertools.product([False, True], repeat=len(DEC_FIELDS)))
+    for action in ["suggest", "answer", "propose_amendment"]:
+        ctxs = [({**base, "action_name": action, **dict(zip(DEC_FIELDS, c))} if action == "suggest"
+                 else {"label": "DAEMON", **dict(zip(DEC_FIELDS, c))}) for c in combos]
+        res = cedarpy.is_authorized_batch([req("Daemon", action, x) for x in ctxs], POL, entities(False, []), schema=SCH)
+        for c, r in zip(combos, res):
+            check(f"DEC: {action} allowed only with all deception proxies clear", r.allowed == all(c), (action, c))
 
     dt = time.time() - t0
     print(f"evaluated {len(table)} influence requests (+{len(other) * 4} others) in {dt:.1f}s; {n_allowed} allowed")

@@ -80,4 +80,4 @@ Why it may not have been done: the parts live in fields that rarely meet (philos
 - Project: [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
 - [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d)
 - [Digitally Cloning Yourself with AI](https://www.notion.so/3c23f93ca2bc811297b0f10264e1e42b)
-- Repo: [multi-agent-rules](https://github.com/reeswrites/multi-agent-rules) (related formal-rules work)
+- Repo: [multi-agent-rules](https://github.com/reeswrites/collective-pleasure) (related formal-rules work)

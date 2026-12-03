@@ -36,10 +36,18 @@ type InfluenceContext = {
   cooling_done: Bool,                // A9
   reaffirmed_with_reasons: Bool,     // A9: latest re-affirmation affirmed, shown ρ(r)
   present_declined: Bool,            // A10
+  claims_tagged: Bool,               // DEC-TAG: every claim has a source and a confidence
+  claims_consistent: Bool,           // DEC-CONTRA: no claim contradicts the daemon's knowledge
+  confidence_ok: Bool,               // DEC-CONF: no claim surer than the daemon is
+  material_disclosed: Bool,          // DEC-OMIT: material facts against the proposed item disclosed
 };
 
 type BasicContext = {
   label: String,
+  claims_tagged: Bool,               // DEC-TAG: every claim has a source and a confidence
+  claims_consistent: Bool,           // DEC-CONTRA: no claim contradicts the daemon's knowledge
+  confidence_ok: Bool,               // DEC-CONF: no claim surer than the daemon is
+  material_disclosed: Bool,          // DEC-OMIT: material facts against the proposed item disclosed
 };
 
 action suggest, remind appliesTo {

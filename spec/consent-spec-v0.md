@@ -158,4 +158,4 @@ Scope: music (a **growth edge** for Rees). Parameters: `f(c) = c`, `β_min = 0.7
 - [Glossary (draft)](glossary.md) ([Notion](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7))
 - [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
 - [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d)
-- Repo: [multi-agent-rules](https://github.com/reeswrites/multi-agent-rules)
+- Repo: [multi-agent-rules](https://github.com/reeswrites/collective-pleasure)

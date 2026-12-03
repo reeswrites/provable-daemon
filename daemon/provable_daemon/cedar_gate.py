@@ -16,7 +16,7 @@ from typing import Any, Optional
 
 import cedarpy
 
-from .checker import ConsentState, _status_at, binding, reconsent_due_at, teachback_ok
+from .checker import ConsentState, _status_at, binding, deception_checks, reconsent_due_at, teachback_ok
 from .schema import ActionType, InfluenceAction, RecordStatus, SourceLabel
 
 POLICY_DIR = Path(__file__).resolve().parents[2] / "policies"
@@ -62,8 +62,15 @@ class CedarGate:
         ]
 
         label = self._label(a)
+        dec = {rule for rule, _ in deception_checks(state, a)}
+        dec_ctx = {
+            "claims_tagged": "DEC-TAG" not in dec,
+            "claims_consistent": "DEC-CONTRA" not in dec,
+            "confidence_ok": "DEC-CONF" not in dec,
+            "material_disclosed": "DEC-OMIT" not in dec,
+        }
         if a.action_type not in INFLUENCE:
-            context: dict[str, Any] = {"label": label}
+            context: dict[str, Any] = {"label": label, **dec_ctx}
         else:
             strat = state.strategies.get(a.strategy)
             ctx = {
@@ -83,6 +90,7 @@ class CedarGate:
                 "cooling_done": False,
                 "reaffirmed_with_reasons": False,
                 "present_declined": False,
+                **dec_ctx,
             }
             if r:
                 st = _status_at(state, r, a.t)
