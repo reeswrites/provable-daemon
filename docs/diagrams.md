@@ -57,7 +57,7 @@ flowchart TB
 | --- | --- | --- |
 | Python gate (`daemon/`) | Each action meets A1–A12, protections and the DEC proxies at runtime | Tests, not a proof; no refinement proof against the TLA+ model yet |
 | Cedar (`policies/`) | Entrenched properties hold for every request in the finite domain | Values outside the domain; whether the gate fills the context truthfully |
-| TLA+ / TLC (`spec/formal/`) | Temporal rules (revoke always works, drift never loosens, protections change only by amendment) in every run | Bounded state space; unbounded proofs are phase 6 |
+| TLA+ / TLC (`spec/formal/`) | Temporal rules (revoke always works, drift never loosens, protections change only by amendment) in every run | Bounded state space; unbounded proofs are phase 5 |
 
 ## Related
 
