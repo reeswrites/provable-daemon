@@ -66,8 +66,9 @@ Closes the biggest real risk: conversational influence doesn't pass any gate tod
 - A way for Rees to flag a nudge that passed but shouldn't have.
 - Group blocked and flagged actions into kinds; the daemon proposes protections; Rees endorses; they become rules.
 - Three layers: universal (policies, never learned), personal endorsed (data, binding), personal soft (ranking only).
-- **Done when:** one proposed-and-endorsed protection has gone through the full loop.
-- Serves: safety (grows the rules), goodness. Depends on 1A (needs real traffic).
+- **Fitting (the soft layer), with the bitter lesson in mind:** the rented model does the picking with the person's record as context; only a thin calibration layer is learned from their own ratings; checkers become learned models with hand-written proxies as a floor. Every change (predictor, ranker, prompt, rented model) is eval-gated: it lands only if, on unseen data, calibration doesn't get worse, reflective ratings would have been at least as good, and breadth and predictability don't move the wrong way. The target is what the person is glad of a week and a month later, never clicks or plays. Everything that learns sits inside the envelope, so it gets smarter without getting more power.
+- **Done when:** one proposed-and-endorsed protection has gone through the full loop, and one fitting change has passed (or been rejected by) the eval gate.
+- Serves: safety (grows the rules), goodness (fitting). Depends on 1A (needs real traffic and ratings).
 
 ### 4. The person model and drift, done properly
 

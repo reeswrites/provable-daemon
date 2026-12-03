@@ -483,6 +483,23 @@ G ¬(allowed(a) ∧ attempt(a))      -- relative to the proxies below
 - **Best interest never overrides consent.** A fiduciary acts within the client's instructions, so the daemon acts in the person's interest only inside what they consented to. Believing something is good for the person is never a license to nudge outside the record (anti-paternalism). If it thinks the person would benefit from more, it may only propose.
 - **Where it shows up now.** Care: the success bar and calibration in the music pilot. Loyalty: the read-only rule, no self-set targets, the wanting checks. Candor: Deception v1 and the model-swap announcement.
 
+## Candidate additions: getting better, with the bitter lesson in mind (Dec 3, night)
+
+🤖 Claude draft (not Rees's words). Rees's words: "alright and then there are maybe heuristics or hills climbed or osmething to make it better at something", then "but with the bitter lesso ni nmind". Earlier (Nov 10): "maybe it's not provable, but surely we can get better over time, like hill climb something maybe, or like good enough".
+
+- **This is the fitting layer.** Proofs and measurements keep score; they don't make the daemon better at anything. Getting better is the **personal soft (ranking only)** layer from "learning, fitting, and growing the proof": fitting competence (picking, predicting, checking) to the person, never touching the core or the rules. (Rees: "this is part the fitting no?")
+- **The bitter lesson (Sutton, 2019).** General methods that ride on computation (search and learning) eventually beat hand-built human knowledge. So competence shouldn't be hand-written heuristics:
+  - The **rented model does the picking**, with the person's record as context. It already knows more than any heuristic, and it improves whenever a newer model is swapped in.
+  - Only what's truly personal is learned locally: a **thin calibration layer** ("when the model says 70%, this person is glad 55% of the time"), simple, auditable, fitted on their own ratings.
+  - **Checkers get learned too.** The honest-labels and deception checkers are capabilities, so they become models judging models, with measured accuracy. The hand-written proxies stay as a floor beneath them.
+- **But the bitter lesson is about capability, not about aims.** Consent, protections and "never deceive" aren't skills to get better at; they're the spec. They stay hand-written, small and proven. What compute buys is how well the daemon does what it may do, never what it may do.
+- **The scarce thing is the person, not compute.** One person gives a few dozen ratings a month, and no compute creates more of them. So the general model carries the weight and only the thin personal layer learns from the person.
+- **Eval-gated ratchet.** A new predictor, ranker, prompt or rented model replaces the old one only if, on data it hasn't seen: calibration doesn't get worse; the person's reflective ratings would have been at least as good; breadth and predictability don't move the wrong way. Otherwise it's rejected and logged. Hill climbing that can only step to something measured as at least as good.
+- **The target is reflective, not behavioral.** It climbs toward what the person is glad of a week and a month later, with breadth not falling. Never clicks or plays (that would be engagement-maximizing, against loyalty).
+- **Why it's safe to climb.** Everything that learns sits inside the envelope. Rules, revoke, labels, the read-only rule and the confidence bar don't change when the ranker does, so the daemon can get smarter without getting more power over the person.
+- **Three things improve, each with its own gate.** Competence (picks, predictions, checkers): gated by evals. Rules (protections): the daemon proposes, the person endorses, the proofs must still pass. The model of the person: calibrated against the person's own judgments.
+- **Make model swaps cheap and safe**, since that's how the bitter lesson pays out. The model-swap re-check (fresh label audit, new measurement window, swaps announced in advance under candor) is what keeps them safe.
+
 ## 6. Related notes
 
 - [Glossary (draft)](glossary.md)
