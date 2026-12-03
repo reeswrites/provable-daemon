@@ -42,6 +42,7 @@ The spec is written prose first, then reduced: philosophical prose → controlle
 | `evidence/c3-n-of-1-design.md` | Pre-registered N-of-1 test design for claim C3 (beneficial) |
 | `assurance-case/README.md` | The top-level assurance case, claims C1–C5 |
 | `certificate/README.md` | Planned certificate bundle format |
+| `docs/diagrams.md` | Architecture and proof-map diagrams (Mermaid) |
 | `docs/prior-work.md` | Prior work and novelty check |
 | `docs/adr/` | Architecture decision records |
 
@@ -55,7 +56,7 @@ Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 
   - **TLA+** (`spec/formal/`): the temporal rules. TLC checks 9 properties over 78,608 states; a red-team variant shows why protections must not decay with drift.
 - Nothing about the person is measured yet; the proofs are bounded or finite-domain, and all are relative to declared strategy labels.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install -r policies/requirements.txt`; Java + `tla2tools.jar` for TLC (see [spec/formal/README](spec/formal/README.md)).
-- Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed.
+- Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed. Pictures: [docs/diagrams.md](docs/diagrams.md).
 - No GitHub Actions workflows: checks run locally.
 
 ## Notion pages (source of truth for thinking)

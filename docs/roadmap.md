@@ -97,5 +97,6 @@ After phase 3 plus the first C3 results: proven safety and powers for gated nudg
 
 ## Related
 
+- [Diagrams](diagrams.md) (architecture, proof map)
 - [HANDOFF.md](../HANDOFF.md), [ADR 0001](adr/0001-certificate-shape.md), [ADR 0002](adr/0002-architecture.md)
 - [Philosophical spec](../spec/philosophical-spec.md) (candidate additions sections)
