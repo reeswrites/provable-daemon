@@ -1,6 +1,6 @@
 # Philosophical spec v0 (prose)
 
-> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced the same night, through the "telepathy revisited" additions). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
+> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced the same night, through the "learning, fitting, and growing the proof" additions). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
 
 🤖 Claude draft (not Rees's words). Rees's own words are quoted and marked.
 
@@ -376,6 +376,23 @@ Rees asked: "did we bhave some false priomsiesor missteps in telepahty as possib
 - **Neurorights.** Chain step 8 names them (Ienca & Andorno: mental privacy, cognitive liberty) but no thesis encodes them. Inference leaks appear only as an objection to T21.
 - **Deception applies to relays.** The entrenched "never deceive me" covers the daemon talking to the person; relays need the same: never present an inferred claim as endorsed.
 - **Candidate rename.** "Consented relay of endorsed positions, with measured fidelity." Less magical, certifiable.
+- **Status: Open.** Candidate theses, not yet accepted.
+
+## Candidate additions: learning, fitting, and growing the proof (Dec 3, night)
+
+🤖 Claude draft (not Rees's words). Rees's questions are quoted.
+
+Rees asked: "is this like probable memory that it cant make the same mistake twice or generalize to categorize mistakes to learn over time?", then "is this learning part the only way to epxand the proof over time or what", then "the rules learning may be for fitting? bc there may be some non unviersable stuff esp like preferences etc"
+
+- **Memory is provable; generalization is measured.** Once a mistake becomes a protection, the proofs guarantee it stays in force until the person amends it, and no drift erodes it. Recognizing that a new action is the same *kind* of mistake as an old one needs a classifier, so it is measured, not proven.
+- **The learning loop.** The log collects blocked attempts, plus nudges the person flags after the fact; a classifier groups them into kinds of mistake; the daemon proposes a new protection; the person endorses it (rules of change); from then on the proofs cover it. This is counterexample-first triage run over time. Learning happens on the measured side, memory on the provable side, and the person's endorsement is the bridge.
+- **Learning is one of five ways the proof grows.** (1) more rules, from learning; (2) more of the prose formalized, e.g. defining deception, regimenting T12 and the relay provenance tiers; (3) stronger proofs of the same rules: bounded model checking → unbounded TLA+/Lean proofs, finite-domain Cedar checks → SMT analysis, tests → a refinement proof that the running code implements the model; (4) fewer assumptions: small verified checkers replace the daemon's self-reported strategy labels for narrow properties, ĉ calibrated against the person's judgments; (5) proofs that survive change: prove once that every amendment the rules of change allow keeps the entrenched invariants. Most important: (2) and (5). Never zero: whether it is actually good for the person stays measured (Rice; no proof reaches the world).
+- **Three layers of rules (Rees's point: much is not universal).**
+  - **Universal, entrenched:** stopping works, every sound labeled, no deception, drift never loosens. From the philosophy; the same for everyone; proven once; never learned.
+  - **Personal, endorsed:** e.g. no music nudges after 11pm; pressure is fine for the gym, never for music; two nudges a day. Fitted to the person, learned or stated, binding only once endorsed.
+  - **Personal, soft:** learned preferences (this album over that one). Never gate anything; only rank options inside what the first two layers allow. Measured by C3.
+- **Fitting can't break the proofs.** In the v0 build, the universal layer is the Cedar policies and the personal layer is data (each scope's protections, approved strategies, intensity bound). The checks hold for any values of that data, so fitting changes data, never policy, and every fitted rule inherits the guarantees.
+- **Handling personal rules.** Inferred is not endorsed: a rule the daemon learned stays soft until the person endorses it (T5). Fitted preference rules behave like permissions (decay, re-confirmation); deliberate forbiddings are protections (no decay). Fitting can trap: a learned "doesn't like jazz" rule closes a growth edge, so fit to liking not wanting, and keep exploration room that fitted rules can't close (T23, homogenization, for one person).
 - **Status: Open.** Candidate theses, not yet accepted.
 
 ## 6. Related notes
