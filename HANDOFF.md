@@ -1,12 +1,22 @@
 # Handoff: provable-daemon (for Claude Code)
 
-From a claude.ai session on 2026-12-03. Rees is the owner. Everything written by Claude is a draft and is labeled "🤖 Claude draft (not Rees's words)". Keep those labels, and never present AI text as Rees's own words.
+From a claude.ai session on 2026-12-03 (refreshed that evening). Rees is the owner. Everything written by Claude is a draft and is labeled "🤖 Claude draft (not Rees's words)". Keep those labels, and never present AI text as Rees's own words.
 
 ## What this project is
 
 The project asks what has to be true, and what has to be demonstrated, for a personal AI daemon to be good for a person and genuinely consented to. The daemon is an "AI tulpa": an ideal advisor fitted to one person, possibly heard through earbuds, that may talk to other people's daemons. The deliverable is a repo holding a spec, proofs, evidence and an assurance case. Together these produce a **conditional, personal, expiring certificate**: properties proven, benefit measured, stated assumptions, and an expiry date. Renewing the certificate is the same act as re-consent.
 
-The spec has three layers, with the prose layer primary: **philosophical prose spec → regimented (controlled English) → formal (TLA+/Lean)**. Rules are derived from the prose, never written first.
+The spec has three layers: **philosophical prose spec → regimented (controlled English) → formal**.
+- **Consent goes to the prose.** Rees consents to prose, because consent is to meaning; the logic is what enforces it.
+- **Formalize only the load-bearing claims** (lightweight formal methods, as in Daniel Jackson's Alloy). Everything else stays prose plus measurement.
+- **Method for the formal core** (updated Dec 3 evening; the "Candidate additions" section of the prose spec has the details):
+  - **Warm start.** Begin from the drafted rules A1–A12, not from scratch.
+  - **Search.** Run formal search against red-team counterexamples, inside a **decidable fragment**: first-order logic over finite domains, quantifier-free logic with arithmetic, LTL, or epistemic logic.
+  - **Verbalize.** An LLM turns the core into prose rules.
+  - **Prove equivalence.** Re-formalize that prose independently, then have SMT prove the two formal versions equivalent.
+  - **Endorse.** Rees approves the result.
+  - **Philosophy writes the fitness criteria:** entrenched invariants, survival against counterexamples, permissiveness, readability.
+  - **Test the method first.** Compare it against plain drafting on one small piece, the permissions and protections logic.
 
 ## Sources of truth (Notion, under Home → Provable daemon)
 
@@ -24,19 +34,11 @@ Notion is where the thinking happens and the repo is the formal home. When they 
 
 ## State of the repo
 
-Update 2026-12-03 (Claude Code): tasks 2–4 are done locally (prose spec and glossary synced, ADR 0002 written, v0 built with 22 passing tests). Task 1 is done: Rees chose to keep `reeswrites/provable-daemon` **public** (decided 2026-12-03, overriding the original "private" plan), and `main` is pushed.
+Updated 2026-12-03 evening (Claude Code). Pushed to [reeswrites/provable-daemon](https://github.com/reeswrites/provable-daemon); the Notion project page links it.
 
-The original scaffold was one commit (`cc6e925`) on `main`.
-
-```
-README.md  HANDOFF.md
-spec/philosophical-spec.md   (STUB — replace with the Notion prose spec)
-spec/glossary.md  spec/consent-spec-v0.md
-evidence/c3-n-of-1-design.md
-assurance-case/README.md
-docs/prior-work.md  docs/adr/0001-certificate-shape.md
-certificate/README.md  daemon/.gitkeep  proofs/.gitkeep
-```
+- Tasks 1–3 are done. The prose spec is synced, including the evening's "Candidate additions" section. The glossary is synced. [ADR 0002](docs/adr/0002-architecture.md) is written.
+- Task 4 is partly done. `daemon/` runs A1–A12 as plain-Python checks with a shield, a hash-chained log and 22 passing tests. The **Cedar + TLA+ fast path is not built**: this machine has no Java runtime, Rust toolchain or Cedar CLI yet.
+- Not yet reflected in code: permissions vs protections (the T15 fix). v0 still treats all drift alike.
 
 ## Constraints (Rees's preferences)
 
@@ -57,7 +59,7 @@ certificate/README.md  daemon/.gitkeep  proofs/.gitkeep
    - **Measure:** anything that can't be checked gets measured instead: audits, bisimulation distance from the approved policy, and C3-style N-of-1 trials.
    - **Trust:** proofs are checked by a small trusted kernel (the de Bruijn criterion), so stronger generators never need more trust.
    - **Known risk:** spec gaming grows with capability, so the measurement layer has to scale alongside it.
-4. **Build v0.** Consent rules A1–A12 run as executable checks.
+4. **Build v0.** Consent rules A1–A12 run as executable checks. **Fast path:** write permissions and protections as **Cedar** policies, which come with a verified evaluator and SMT policy analysis. Model the temporal rules (decay, cooling-off, re-consent) in **TLA+**. Write custom proofs only where neither fits.
    - A typed schema for daemon action records (influence action, scope, strategy, source label, consent record id, timestamps).
    - A Z3 (or plain Python) checker for each rule, plus a shield that blocks violations.
    - An append-only, hash-chained audit log.
@@ -65,11 +67,42 @@ certificate/README.md  daemon/.gitkeep  proofs/.gitkeep
    - Ask Rees before wiring this to Otto's real actions. Writing the schema itself doesn't need his approval.
 5. **Later steps (ladder):** v1 model-checks the consent protocol in TLA+. v2 adds small verified checkers, for source labeling for example. v3 adds Lean proofs, written with AI help and checked by the kernel.
 
-## Open problems (from the prose spec, not yet resolved)
+## Positions developed Dec 3 evening (drafts; Rees engaged with them but hasn't formally signed off)
 
-- **T15 circularity.** Consent binds in proportion to connectedness, and the daemon itself lowers connectedness. Proposed fix: separate drift the daemon caused from drift that happened on its own (as in Carroll et al. ICML 2022, "Estimating and Penalizing Induced Preference Shifts"). Drift the daemon caused triggers re-consent and does not weaken consent. **Rees hasn't confirmed this yet.**
-- **T12.** Defining manipulation as failing the disclosure test is nearly circular. Proposed: passing the test is necessary for acceptable influence, but not sufficient.
-- **T9, the ideal advisor.** The Rosati/Sobel objection is still open.
+- **T15 fix, permissions vs protections.** Consent records do two jobs. Permissions (what past-Rees allowed) decay with any drift and need re-consent. Protections (what past-Rees forbade) **do not decay from drift the daemon caused**. They change only through the rules of change.
+  - **Telling the two kinds of drift apart** is a counterfactual estimate. The C3 off blocks are one source (Carroll et al. ICML 2022 cover induced preference shifts). Stopping always works.
+  - **The nobleman question:** natural change gives Rees grounds to amend a protection, but it never amends one automatically.
+- **Rules of change (Hart).** The consent spec is the primary rules. A secondary layer of rules governs how the spec may change.
+  - **Proof target:** every spec reachable by allowed amendments keeps the entrenched invariants. Tools: AGM belief revision and proof repair.
+  - **The daemon can propose amendments, never make them** (the Asimov "Zeroth Law" lesson).
+- **Entrenched invariants:**
+  - stopping always works
+  - every sound carries a source label
+  - drift the daemon caused never weakens consent
+  - protections change only through the rules of change
+  - "never deceive me," entrenched in two tiers: provable proxies (source and confidence tags, no claim contradicting the daemon's own knowledge, disclosed strategies), plus measurement (paltering), plus consequences (trust drops, certificate revoked)
+- **Prove the parts that don't change.** Proofs target the gate and the protocol, not the model, so they survive model updates. Amendments need proof repair, not new proofs. The highest-value one-time investment is precise definitions of the hard values, starting with deception.
+- **Counterexample-first search.** Use model checking, fuzzing and a red-team swarm. Triage each counterexample one of three ways:
+  - **spec bug:** fix the prose
+  - **core leak:** move that path into the kernel
+  - **can't formalize yet:** measure it
+
+  The kernel ends up as small as possible and as large as necessary.
+- **Limits that shape the design:**
+  - Expressiveness trades off against decidability, though epistemic logic is decidable.
+  - Undecidable ≠ unprovable: guided Lean proofs still work.
+  - No self-certification (Gödel), so trust has to anchor outside the system.
+  - The Löbian obstacle means a daemon can't fully certify its successor.
+  - No proof reaches the world, which is why the measured layer and re-consent exist.
+- **Goodness has a person's structure.** No procedure can decide that a daemon is good (Rice). What you can do is build it to be good by design, check each action as it happens, and keep a track record. Rees agreed ("yes").
+- **T12, manipulation.** Passing the disclosure test is necessary for acceptable influence, but not sufficient. Pre-consented methods are commitment devices, not manipulation.
+- **T9, the ideal advisor.** A nearby version of Rees whose standing is demonstrated by calibration, not by proof. The Rosati/Sobel objection is answered by staying close to actual Rees.
+
+## Open problems (not yet resolved)
+
+- **Defining deception precisely,** including paltering and which parts epistemic logic can express. This is the entrenched value's one-time definition.
+- **The nobleman question:** should past-Rees's protections ever lapse because he changed naturally? Current answer: only through a deliberate amendment.
+- **Method test:** does warm-started formal search beat plain drafting? Try both on the permissions and protections logic.
 - **Glossary gaps:** thought, own, understanding, bypass, re-affirmation, relay, consent fatigue. There is also a notation mismatch, `window(r)` vs `window(σ)`, where the spec's `window(σ)` is the correct one.
 - **Honest strategy labels.** Proofs check only the strategy the daemon declares, so whether the label matches what it actually did can only be measured.
 

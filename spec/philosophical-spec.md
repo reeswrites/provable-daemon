@@ -1,6 +1,6 @@
 # Philosophical spec v0 (prose)
 
-> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (Notion last edited 2026-12-03 22:20 UTC). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
+> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced to the Notion edit of 22:41 UTC, which added "Candidate additions"). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
 
 🤖 Claude draft (not Rees's words). Rees's own words are quoted and marked.
 
@@ -346,6 +346,20 @@ What regimenting exposed: the glossary defines manipulation as failing the test.
 - **T15's circularity.** The daemon changes the person, which weakens the consent that limits the daemon. Which anchor stage, if any, is exempt?
 - **T17 vs Ulysses.** Should a past stage ever override the present for stopping? Current answer is never; is that Rees's view?
 - **T20's scope.** When is text "taken as evidence"? Without a test, the duty can't be regimented.
+
+## Candidate additions from continued chat (Dec 3, evening)
+
+🤖 Claude draft (not Rees's words). Rees's reactions are quoted.
+
+- **Permissions vs protections (T15 fix).** Consent records do two jobs: permissions (what past-me allowed) and protections (what past-me forbade). Permissions decay with any drift and need re-consent. Protections don't decay from daemon-induced drift; they change only through the rules of change. Daemon-induced vs natural drift is estimated counterfactually (e.g. the C3 off blocks). Nobleman question left open: natural change gives grounds to amend, never amends automatically.
+- **Rules of change (Hart).** Primary rules (the consent spec) vs secondary rules (how the spec may change). Proof target: every spec reachable by allowed amendments keeps the entrenched invariants. Tools: AGM belief revision (from legal-code change), proof repair. Rees: "we have this ability to dynamically update spec and consent and stuff so its a moving logic proof kinda thing maybe"
+- **Entrenched invariants, Asimov lessons.** Entrench procedures (stopping always works; every sound source-labeled; no consent decay from daemon-caused drift) and also hard values in two tiers: e.g. "never deceive me" entrenched as a commitment, backed by provable proxies (source/confidence tags, no claims contradicting the daemon's own knowledge, disclosed strategies) plus measurement (paltering) plus consequences (trust drop, certificate revocation). The daemon may propose amendments, never make them. Rees: "prolly get those things even if its harder to check bceause if we have prpof its easier to check htne?" and "but we only have to find a proof once ish".
+- **Proof once, at the still point.** Prove the gate and protocol, not the changing model, so proofs survive model updates; amendments need proof repair, not new proofs. The one-time investment that matters most is defining the hard values.
+- **Method: formal core, readable face.** Prose is what Rees consents to; logic enforces. Rees prefers evolving the formal core first and back-compiling prose. Assessment: possible within decidable fragments; probably best as warm-started search from the drafted rules (A1–A12) against red-team counterexamples, then LLM verbalization, then an SMT-proved equivalence between the core and an independent re-formalization of the prose, then Rees endorses. To be tested against plain drafting on one small piece. Philosophy writes the fitness criteria: invariants, survival against counterexamples, permissiveness, readability. Lightweight formal methods (Daniel Jackson): formalize only load-bearing claims.
+- **Counterexample-first search.** Search counterexample space hardest (model checking, fuzzing, a red-team swarm). Triage each counterexample: spec bug → fix the prose; core leak → move the path into the kernel; can't formalize yet → measure. The kernel converges to as small as possible, as large as necessary.
+- **Fast path for v0.** Permissions and protections as Cedar policies (verified evaluator, SMT policy analysis); temporal rules (decay, cooling-off) in TLA+.
+- **Limits.** Expressiveness vs decidability (epistemic logic is decidable, so parts of deception are checkable); undecidable ≠ unprovable (guided Lean proofs); no self-certification (Gödel), so trust anchors outside; the Löbian obstacle limits daemons certifying successors; no proof reaches the world.
+- **Goodness has a person's structure.** No one can decide that a daemon is good (Rice). You can build it to be good by design (like well-typed programs), check every action as it happens, and gather a track record. That's the same as how we trust a person: character, accountability for each act, track record. Rees: "yes"
 
 ## 6. Related notes
 
