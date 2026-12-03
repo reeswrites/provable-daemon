@@ -106,6 +106,7 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: a personal AI agent, heard as a voice through earbuds, that fits itself to one person and gently advises them; in three senses: inner voice (Socrates' daimonion), flourishing (eudaimonia), background process (computing daemon).
 - Formal: an agent `D` with output stream `o_1, o_2, …` and influence actions `a_1, a_2, …`, constrained by the invariants of the consent spec.
 - Source: Plato, Apology (daimonion); Aristotle (eudaimonia); Unix daemons; Rees's working term.
+- Parts (🤖 Claude draft, candidate, Dec 3 night; Rees asked "is the Daemon not the LLM?"): the daemon is the **voice** of a person's extended-mind system: the owned role, rules and relationship that advise and nudge them, run on whatever model is rented. Its identity is what's owned: the **provable core**, the consent records it holds, and its voice and role. The LLM and the harness it runs in are rented and swappable; swapping them leaves the same daemon. The person's **record** and **model of the person** aren't part of the daemon: they're input, read through a window the daemon can't write to.
 
 **Deception**
 
@@ -225,6 +226,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 
 - See Provable vs measurable.
 
+**Model of the person**
+
+- Plain: what the system estimates about a person from their record: what they like and want, what they believe, how fast they're changing. Input to the daemon, not part of it.
+- Formal: the estimators behind `ĉ`, drift `d̂`, liking and "deep"; read-only to the provable core.
+- Why it matters: the core's proofs hold *if* these estimates are right ("prove the envelope, measure the content"), so it is the one input the proofs lean on; it is calibrated against the person's own judgments, not trusted. 🤖 Claude draft, candidate, Dec 3 night.
+
 ## N
 
 **N-of-1 trial**
@@ -252,6 +259,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: fixing hypotheses, success criteria and the analysis plan before collecting data, so they can't be bent to fit the results; any later change is a dated amendment.
 - Formal: none; operationally a dated, never-edited record of hypotheses, criteria and analysis made at `t < t_first_data`.
 - Source: open-science practice (Nosek et al., "The preregistration revolution", 2018).
+
+**Provable core**
+
+- Plain: the fixed, trusted heart of a daemon: the gate, the rules, the consent state it holds, and the append-only log. It decides what the daemon may do to the person, whatever model is speaking. Generic: the same core could govern anyone's daemon.
+- Formal: the reference monitor of [ADR 0002](../docs/adr/0002-architecture.md) (always invoked, tamper-proof, small enough to verify); reads the record and the model of the person, never writes them.
+- Source: Anderson (1972) reference monitor; 🤖 Claude draft, candidate, Dec 3 night.
 
 **Provable telepathy**
 
