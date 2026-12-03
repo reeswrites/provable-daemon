@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# audit logs from local runs hold personal data
+audit*.jsonl

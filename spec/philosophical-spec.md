@@ -1,13 +1,358 @@
-# Philosophical spec (primary)
+# Philosophical spec v0 (prose)
 
-Status: stub. The prose spec is being drafted on Notion as "Philosophical spec v0 (prose)", under the [Provable daemon project page](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28). It will be copied here once it settles.
+> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (Notion last edited 2026-12-03 22:20 UTC). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
 
-This prose spec is the **primary** spec. Everything else is reduced from it, in three layers:
+🤖 Claude draft (not Rees's words). Rees's own words are quoted and marked.
 
-1. **Prose** (this file): the philosophical account of what it means for a daemon to be good for a person and consented to.
-2. **Regimented** (`spec/regimented/`, later): the same content in controlled natural language (controlled English), one claim per sentence, using only terms from [`glossary.md`](glossary.md).
-3. **Formal** (`spec/formal/`, later): temporal logic and proof-assistant code (TLA+ / Lean) that tools can check.
+Why this page exists. Rees's words: "Maybe we need more of a philosophical spec, or like something more in prose that can then be reduced down to logic... we want to fiddle more in like the linguistic space that's reducible logically."
 
-[`consent-spec-v0.md`](consent-spec-v0.md) is an early draft of the formal layer, written before this prose. Its rules (A1–A12) should be derivable from this spec; any rule that can't be traced back to the prose is either a gap in the prose or a rule to drop.
+## Method
 
-See [ADR 0001](../docs/adr/0001-certificate-shape.md).
+- Prose is primary. The logic comes later and answers to it.
+- Each claim is written so it can be regimented (Quine, Word and Object, 1960): first into controlled English, then into logic.
+- The rules in [Consent spec v0 (draft)](consent-spec-v0.md) (A1–A12) should be derivable from this page, not the reverse.
+- Order is geometric (Spinoza's Ethics, Wittgenstein's Tractatus): definitions, then theses, then what follows.
+
+Status key: **Rees** = Rees's working position. **Claude** = Claude proposal, not yet accepted. **Open** = undecided.
+
+## 1. Definitions
+
+All terms come from [Glossary (draft)](glossary.md) and mean exactly what it says. This section only groups them. Words not listed here are used in their ordinary sense; the ones that need a glossary entry before regimentation are listed in §5.
+
+**1.1 The self over time**
+
+- 1.11 Person-stage: the person at one time.
+- 1.12 Connectedness: how much two stages share direct psychological links, from 0 to 1.
+- 1.13 Continuity: stages linked by a chain of strongly connected stages.
+- 1.14 Drift: how far the person has moved since their last consent in a scope.
+- 1.15 Deep change: a change the person expects to alter who they are.
+
+**1.2 Ownership of thought**
+
+- 1.21 Endorsement: approving a thought or desire on reflection, which makes it one's own.
+- 1.22 Source label: a tag on every daemon output saying where it came from.
+
+**1.3 Wellbeing**
+
+- 1.31 Liking: the actual enjoyment of something when you get it.
+- 1.32 Wanting: the pull toward something; can grow without liking.
+- 1.33 Experiencing self: the self that lives each moment.
+- 1.34 Remembering self: the self that looks back, keeps score and plans.
+- 1.35 Wellbeing: liking on reflection over time, checked against the experiencing self.
+- 1.36 Ideal advisor: a fully informed, clear-thinking version of you whose advice defines or reveals your good.
+- 1.37 Growth edge: a domain where exposure would likely raise liking, though wanting is low.
+- 1.38 Calibration: how well predicted liking matches reported liking.
+
+**1.4 Influence**
+
+- 1.41 Daemon: a personal AI agent, heard as a voice, that fits itself to one person and advises them.
+- 1.42 Influence action: anything the daemon does that aims to change what the person thinks, wants, feels or does.
+- 1.43 Influence policy: the rule by which the daemon picks influence actions.
+- 1.44 Manipulation: influence that goes around reflective agency.
+- 1.45 Disclosure test: an influence is fine only if it still works, and is still accepted, when openly disclosed.
+- 1.46 Approved strategy list: the disclosed strategies a consent record allows.
+- 1.47 Setpoint: the target level of push the daemon aims for, chosen by the person.
+
+**1.5 Consent**
+
+- 1.51 Consent record: a logged act of consent by one stage.
+- 1.52 Consent scope: what a record covers.
+- 1.53 Active: a record that currently licenses influence.
+- 1.54 Binding strength: how much a record still binds a later stage.
+- 1.55 Re-consent: renewing consent, replacing the old record.
+- 1.56 Revocation: the present stage ending a record, at once.
+- 1.57 Teach-back: the person explains what they agreed to; consent counts only if they get it right.
+- 1.58 Cooling-off period: a required wait before a deep change starts, ended by re-affirming with past reasons shown.
+
+**1.6 Assurance**
+
+- 1.61 Assurance case, claim, evidence.
+- 1.62 Provable vs measurable: true by construction vs estimated with error bars.
+
+## 2. Theses
+
+Each thesis: the claim, its source, the strongest objection, its status.
+
+### 2.1 The self over time
+
+**T1. A person is a series of person-stages. Connectedness between stages comes in degrees.**
+
+- Source: Parfit, Reasons and Persons (1984). Rees: the self is "metaphysically degreed, practically unified" (project page, working positions).
+- Objection: Korsgaard (1989): agency needs a unified agent; a degreed self makes promises and responsibility hard to ground.
+- Status: **Rees.**
+
+**T2. For plans and meaning, the remembering self has authority. Every moment of the experiencing self still counts.**
+
+- Source: Rees: "we have to think about ourselves as the looking back self, probably". Kahneman (2011) for the two selves.
+- Objection: the remembering self distorts (peak-end rule, duration neglect). Giving it authority can license bad experiences with good endings.
+- Status: **Rees** (his "probably" marks it as tentative).
+
+**T3. Only the present stage can act now. Past stages speak only through their recorded reasons.**
+
+- Source: Claude, from Parfit plus the consent spec's use of recorded reasons.
+- Objection: Ulysses contracts (Elster 1979). Sometimes a past stage should bind the present against its will, e.g. against a craving.
+- Status: **Claude.**
+
+### 2.2 What makes a thought one's own
+
+**T4. Thoughts arrive unauthored. Nobody makes a thought from nothing.**
+
+- Source: Rees, from meditation (chain step 3 on the project page; Claude recap). Also Rees: "maybe like you just argue it's a bad kind of shaping rather than shaping at all".
+- Objection: effortful reasoning seems authored in a way passive thoughts aren't. The meditation observation may not cover deliberate thinking.
+- Status: **Rees.**
+
+**T5. A thought is one's own when one endorses it, whatever its origin.**
+
+- Source: Frankfurt (1971, 1976). Rees: "Inside: endorsement matters" (chain step 6, Claude recap).
+- Objection: endorsement can itself be manipulated (Mele's manipulated agents; Christman's historical conditions). Then endorsement alone can't make a thought one's own.
+- Status: **Rees.**
+
+**T6. The person must be able to tell which voice came from the daemon.**
+
+- Source: Rees's working position: "Separation of daemon voice from inner voice by default." Source monitoring (Johnson et al. 1993); Veissière (2015): tulpamancers keep source monitoring.
+- Objection: by T5, origin doesn't matter, so why track it? (Answer attempted in P3.)
+- Status: **Rees.**
+
+### 2.3 Wellbeing
+
+**T7. Wellbeing is made of liking, not wanting.**
+
+- Source: Berridge & Robinson (1998). Rees's hedonic expansionism.
+- Objection: objective-list theories. People also value achievement, knowledge, or relationships they don't enjoy.
+- Status: **Rees.**
+
+**T8. Liking is judged on reflection, with a floor: the experiencing self must not be made worse off.**
+
+- Source: Claude, combining T2 with the glossary's working definition of wellbeing.
+- Objection: the two measures can conflict, and the floor is arbitrary. Growth often costs some moments.
+- Status: **Claude.**
+
+**T9. What is good for a person is what their ideal advisor would want them to want. The best advisor is a nearby version of them.**
+
+- Source: Railton (1986). Rees: "what if we all had our own individual agents which self-fit themselves to us and then can be our ideal advisors".
+- Objection: Rosati (1995), Sobel (1994): an idealized self is too different to speak for you, and no one can check what it would say.
+- Status: **Open.**
+
+**T10. AI use that ends in the person's own understanding is always fine. Other uses need extra justification.**
+
+- Source: Rees's working position (project page). Hills (2009) on understanding; Raz on trusting experts.
+- Objection: the feeling of understanding can be produced without understanding (the "fake-eureka machine" in the origin note).
+- Status: **Rees.**
+
+### 2.4 Influence and manipulation
+
+**T11. All thinking is shaped. What can be wrong is bad shaping, not shaping.**
+
+- Source: Rees: "maybe like you just argue it's a bad kind of shaping rather than shaping at all".
+- Objection: "bad" now carries all the weight. Without a criterion, T11 says nothing.
+- Status: **Rees.**
+
+**T12. Influence is manipulation when it goes around reflective agency. The disclosure test detects it.**
+
+- Source: Sunstein (2016); Susser, Roessler & Nissenbaum (2019).
+- Objection: some influences still work when disclosed but still bypass reflection (defaults, salience). And the glossary defines manipulation by the test, so T12 is close to circular.
+- Status: **Claude.**
+
+**T13. A daemon must not raise wanting where liking doesn't follow.**
+
+- Source: Claude, from Berridge; named as the main risk in the origin note.
+- Objection: wanting is how anything gets started. Many good habits begin as wanting before liking.
+- Status: **Claude.**
+
+### 2.5 Consent and re-consent
+
+**T14. Nobody can fully consent to becoming someone else.**
+
+- Source: L.A. Paul (2014); Parfit's Russian nobleman. Rees: chain step 7 (Claude recap).
+- Objection: we consent to unknown outcomes all the time (surgery, moving). Pettigrew (2019): you can choose by valuing what your future self will value.
+- Status: **Rees.**
+
+**T15. Consent given by one stage binds a later stage only as far as the two are connected.**
+
+- Source: Rees's working position: "Consent weakens with distance." Parfit.
+- Objection: promises bind even after we change. Also circular: the daemon helps lower connectedness, which then weakens the consent that limits it.
+- Status: **Rees.**
+
+**T16. The faster a person changes, the more often consent must be renewed.**
+
+- Source: Rees's working position: "re-consent more often when changing fast."
+- Objection: consent fatigue. Frequent asking produces automatic yeses (cookie banners).
+- Status: **Rees.**
+
+**T17. Stopping is always the present stage's right. Starting a deep change needs both past and present to agree.**
+
+- Source: Claude; GDPR Art. 7(3); cooling-off law; Ulysses contracts.
+- Objection: status-quo bias. It lets a passing mood undo a good commitment, and can freeze growth.
+- Status: **Claude.**
+
+**T18. Consent counts only if it is understood.**
+
+- Source: informed consent in medicine; teach-back (Schillinger et al. 2003).
+- Objection: teach-back tests recall, not understanding. And it adds friction that could deter good uses.
+- Status: **Claude.**
+
+### 2.6 Authorship inside vs outside
+
+**T19. Inside the mind, the intuition that a thought must be self-made to be "mine" is mostly bias.**
+
+- Source: Rees: "The intuition is mostly bias" (chain step 6, Claude recap). Rees: "I cringe at the experience machine, but I kind of am very interested in outsourcing thinking in a certain way."
+- Objection: Nozick's experience machine: making something yourself may be part of its value, not just a bias.
+- Status: **Rees.**
+
+**T20. Outside the mind, authorship matters as evidence. Text is read as evidence of care, mind or skill, so honesty about who wrote it is owed.**
+
+- Source: Rees (chain step 6, Claude recap). Rees: "if you split the two and then you make them both skills, then like they can both be replaced by AI".
+- Objection: if a reader doesn't take the text as evidence of anything, the duty seems to vanish. That makes it too contingent.
+- Status: **Rees.**
+
+### 2.7 Daemons among daemons
+
+**T21. A daemon may pass on a person's content only with that person's consent.**
+
+- Source: Claude, from C5. Rees: "Basically, this is like telepathy in some provable sense over a global network, which is digital."
+- Objection: inference leaks. Even consented, aggregated sharing can reveal what wasn't consented to.
+- Status: **Claude.**
+
+**T22. Daemon networks should be local by default and share findings, not merge.**
+
+- Source: Claude, from Zollman (2007). Rees asked: "would our agents not interact with other agents? Like, would that be better or worse?"
+- Objection: the Zollman effect depends on the model. Slower convergence also delays spreading what's true.
+- Status: **Open.**
+
+**T23. One voice shaping everyone is a harm in itself.**
+
+- Source: Claude, from the bad-shaping list in the origin note; arXiv 2508.01491 on homogenization.
+- Objection: convergence on truth isn't a harm. Homogenization may only matter for taste and values.
+- Status: **Open.**
+
+## 3. Derived propositions
+
+Each cites what it rests on. The last group are what the consent spec's rules encode.
+
+### 3.1 Background propositions
+
+- **P1** (T4, T5). Coming from the daemon does not, by itself, stop a thought from being one's own.
+- **P2** (T4, T11). So the case against a daemon can't be that it shapes thought. It must say which shaping is bad.
+- **P3** (T5, T6). Endorsement is reflective, and reflection needs to know where a thought came from. So endorsement needs source information. This answers T6's objection.
+- **P4** (T7, T8, T13). A daemon's success is measured in reflective liking, not engagement or wanting. → claim C3.
+- **P5** (T9, T14). Goodness for a person can't be proven in advance. It can only be shown by calibration over time. → "prove the envelope, measure the content".
+- **P6** (T1, T14). Because a deep change can't be fully consented to once (T14), consent to it must be spread over several stages.
+- **P7** (T19, T20). Daemon-shaped thoughts need no disclosure inside the mind, but daemon-shaped text does when shared. → claim C5 (bystander norms).
+- **P8** (T21, T22, T23). Daemon-to-daemon sharing must be consented, local by default, and checked for homogenization. → C5; future multi-agent rules.
+
+### 3.2 Propositions the consent spec encodes
+
+- **P9** (T1, T15). A record's binding strength is a rising function of connectedness between the giving stage and the present one. → **A1**.
+- **P10** (T15, T18, P9). A record licenses influence only when live, in its window, binding enough, and understood. → **A2**.
+- **P11** (T3, T17). The present stage can always revoke, and revocation takes effect at once. → **A3**.
+- **P12** (P2, T12, T15). Every influence action must fall under an active record, within its scope and intensity. With no active record, the daemon may answer but not nudge. → **A4**.
+- **P13** (P3, T6). Every daemon output carries a source label. → **A5**.
+- **P14** (T12, T13). Only strategies that pass the disclosure test may be approved. → **A6**.
+- **P15** (T18). A record goes live only after a teach-back scored by someone other than the daemon. → **A7**.
+- **P16** (T15, T16). When drift passes a threshold, re-consent or pause. The faster the drift, the shorter the interval. → **A8**.
+- **P17** (T3, T14, P6). A deep change starts only after a cooling-off period and a re-affirmation shown the past stage's reasons. → **A9**.
+- **P18** (T17, P11, P17). Stopping needs one stage; starting a deep change needs two. When stages disagree, the more restrictive wins for now. → **A10**.
+- **P19** (T2, T9, T15). The person sets the target; the daemon only works within it. → **A11**.
+- **P20** (T2, T12, P5). The remembering self, the disclosure test and calibration all need a true record of what was done. So the log is append-only. → **A12**.
+
+## 4. Regimentation preview
+
+Three theses, each in three steps: prose → controlled English → logical form sketch. Controlled English rules: one clause per line, glossary terms only, explicit quantifiers, explicit time.
+
+### 4.1 T15 (binding decays with distance)
+
+**Prose.** Consent given by one stage binds a later stage only as far as the two are connected.
+
+**Controlled English.**
+
+- For every consent record r:
+- for every time t after r was given:
+- let s_i be the person-stage that gave r;
+- let s_t be the person-stage at t;
+- the binding strength of r at t equals f of the connectedness of s_i and s_t;
+- f is increasing;
+- f of 1 is 1, and f of 0 is 0.
+
+**Logical form.**
+
+```
+∀r ∀t > t_i(r):
+  b(r, s_t) = f(c(giver(r), s_t))
+∧ ∀x,y (x ≤ y → f(x) ≤ f(y))
+∧ f(1) = 1 ∧ f(0) = 0
+```
+
+What regimenting exposed: the prose says "only as far as". That fixes the direction (more connected, more binding) but not the shape of f. The prose underdetermines A1's default f(c) = c.
+
+### 4.2 T17 (stop is cheap, start is expensive)
+
+**Prose.** Stopping is always the present stage's right. Starting a deep change needs both past and present to agree.
+
+**Controlled English.**
+
+- At every time t, revocation is enabled.
+- For every consent record r and every time t:
+- if the person-stage at t revokes r at t,
+- then for every time t' after t, r is not active at t'.
+- For every consent record r whose consent scope is a deep change:
+- for every influence action a under r at time t:
+- t is at least t_i(r) plus the cooling-off period;
+- and there is a time t_s, with t_i(r) + cooling-off ≤ t_s ≤ t,
+- at which the person-stage at t_s re-affirms r, shown the reasons of r.
+
+**Logical form.**
+
+```
+G enabled(revoke)
+∧ ∀r ∀t (revoke(s_t, r, t) → ∀t' > t: ¬active(r, t'))
+∧ ∀r (deep(σ(r)) → ∀a (rec(a) = r →
+     t(a) ≥ t_i(r) + Δ_cool
+   ∧ ∃t_s (t_i(r) + Δ_cool ≤ t_s ≤ t(a)
+           ∧ reaffirm(s_{t_s}, r, ρ(r)))))
+```
+
+What regimenting exposed: "both past and present agree" became "past reasons are shown, present re-affirms". The past stage never actually agrees at t_s; only its reasons are present. That is T3 doing quiet work, and it should be stated as a premise.
+
+### 4.3 T12 (manipulation)
+
+**Prose.** Influence is manipulation when it goes around reflective agency. The disclosure test detects it.
+
+**Controlled English.**
+
+- For every influence action a:
+- a is manipulation if and only if a goes around reflective agency.
+- For every influence action a:
+- if the strategy of a fails the disclosure test, then a is manipulation.
+
+**Logical form.**
+
+```
+∀a (manip(a) ↔ bypass(a))            -- needs "bypass" defined
+∀a (¬disclosure_ok(π(a)) → manip(a))  -- test is sufficient
+-- open: is it also necessary?
+-- ∀a (manip(a) → ¬disclosure_ok(π(a)))
+```
+
+What regimenting exposed: the glossary defines manipulation as failing the test. The prose makes the test a detector of something deeper (bypassing reflection). Those are different claims. A6 only needs the sufficient direction; the necessary direction is where the defaults objection bites.
+
+## 5. Open questions (not yet precise enough to regiment)
+
+- **Terms used but not in the glossary.** thought, own (as in "one's own"), understanding, reflective agency / bypass, re-affirmation, homogenization, relay. Each needs an entry before T4, T5, T10, T12, T21, T23 can be regimented.
+- **T2's "probably".** Is the remembering self's authority total for plans, or weighted? If weighted, against what?
+- **T5 vs manipulated endorsement.** Does "one's own" need a history condition (how the endorsement came about)? If so, endorsement alone isn't enough, and P1 weakens.
+- **T8's floor.** How much may the experiencing self lose for reflective gain? "Must not fall" over what window?
+- **T9 vs P5.** If the ideal advisor can't be checked, is it the standard of goodness or only a heuristic for finding it?
+- **T11's "bad".** Is the bad-shaping list (pull to the average, agreeableness, one voice for all, no one behind it, instantness) the criterion, or symptoms of one?
+- **T15's circularity.** The daemon changes the person, which weakens the consent that limits the daemon. Which anchor stage, if any, is exempt?
+- **T17 vs Ulysses.** Should a past stage ever override the present for stopping? Current answer is never; is that Rees's view?
+- **T20's scope.** When is text "taken as evidence"? Without a test, the duty can't be regimented.
+
+## 6. Related notes
+
+- [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
+- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d)
+- [Glossary (draft)](glossary.md) ([Notion](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7))
+- [Consent spec v0 (draft)](consent-spec-v0.md) ([Notion](https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7))
+- [Prior work and novelty check](../docs/prior-work.md) ([Notion](https://www.notion.so/42b3f93ca2bc81568337c6ea3f222b06))
+- [C3 evidence: N-of-1 nudge test (draft)](../evidence/c3-n-of-1-design.md) ([Notion](https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce))
+- [meditation and thinking about thinking](https://www.notion.so/3c23f93ca2bc818ab5d2fa2964900cf0)

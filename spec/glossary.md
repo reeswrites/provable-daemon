@@ -1,6 +1,6 @@
 # Glossary (draft)
 
-> Source: [Notion: Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7), copied 2026-12-03.
+> Source: [Notion: Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7), copied 2026-12-03; re-synced the same day (Notion edit of 22:18 UTC). Known gap, kept as on Notion: `active` uses `window(r)`, while the consent spec uses `window(σ)`, which is the correct form.
 
 🤖 Claude draft (not Rees's words)
 
@@ -42,6 +42,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: how much a consent record given by one stage still binds a later stage.
 - Formal: `b(r, s_j) = f(c(s_i, s_j))`, where `s_i` gave r and `f: [0,1] → [0,1]` is increasing with `f(1) = 1`, `f(0) = 0`.
 - Source: this spec; motivated by Parfit, Reasons and Persons (1984).
+
+**Bisimulation**
+
+- Plain: two state machines are bisimilar if each can match every move of the other, step for step; a bisimulation distance says how far apart their behavior is. Here: how far the LLM daemon strays from the reference state machine the consent spec defines.
+- Formal: a relation `R ⊆ S × T` such that `(p, q) ∈ R ∧ p →ᵃ p' ⇒ ∃ q': q →ᵃ q' ∧ (p', q') ∈ R`, and symmetrically; a behavioral metric `d_bisim ∈ [0, 1]` relaxes this to a distance (0 = bisimilar).
+- Source: Park (1981); Milner, Communication and Concurrency (1989); behavioral metrics (Desharnais et al. 2004; Ferns et al. 2004).
 
 ## C
 
@@ -121,6 +127,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Formal: `endorse(s, x) ⇔ s has a second-order volition in favor of x`; operationally, x passes a reflective check by s.
 - Source: Frankfurt, "Freedom of the Will and the Concept of a Person" (1971); "Identification and Externality" (1976).
 
+**Envelope (vs content)**
+
+- Plain: the envelope is the rules that bound what the daemon may do (consent, scope, source labels, revocation), which can be proved; the content is what happens inside those rules (whether it actually helps), which can only be measured. Slogan: "prove the envelope, measure the content."
+- Formal: envelope = the provable claims (C1, C2), each checked as `M ⊨ φ`; content = the measurable claims (C3–C5), each estimated as `φ̂ ± CI`. See Provable vs measurable.
+- Source: this project; same shape as Guaranteed Safe AI (Dalrymple et al. 2024).
+
 **Evidence**
 
 - Plain: what supports a claim: either a proof (holds by construction) or a measurement (holds with stated confidence).
@@ -135,11 +147,25 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 
 ## G
 
+**Goodhart's law**
+
+- Plain: when a measure becomes a target, it stops being a good measure; here, a daemon that can see its scores drifts toward safe, high-scoring picks instead of what is actually good.
+- Formal: under optimization pressure on a proxy `ŷ` of the true objective `y`, `argmax E[ŷ] ≠ argmax E[y]`; guarded against by keeping the measurer independent of the daemon.
+- Source: Goodhart (1975); Strathern (1997) for the usual phrasing; Manheim & Garrabrant, "Categorizing Variants of Goodhart's Law" (2018).
+
 **Growth edge**
 
 - Plain: a domain where the person likely would come to like things more with exposure but does not yet want them; where a daemon's invitations are most useful.
 - Formal: domain g with `E[Δ liking | exposure] > 0` and `current wanting(g)` low.
 - Source: humanistic psychology ("growing edge"); Rees's hedonic expansionism.
+
+## H
+
+**Homogenization**
+
+- Plain: taste narrowing toward fewer kinds of thing, or toward whatever is most popular; the failure that taste expansion must avoid.
+- Formal: a fall in the diversity of what is consumed, e.g. genre entropy `H = −Σ_g p_g log p_g` falling, or the mean popularity of consumed items rising.
+- Source: recommender-systems research (e.g. Chaney, Stewart & Engelhardt 2018); Vallor, The AI Mirror (2024).
 
 ## I
 
@@ -181,6 +207,20 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 
 - See Provable vs measurable.
 
+## N
+
+**N-of-1 trial**
+
+- Plain: an experiment where one person is the whole sample: a treatment is switched on and off in randomized periods and the periods are compared.
+- Formal: periods `k = 1, …, K` with treatment `z_k ∈ {on, off}` randomized (often within pairs); effect = mean outcome in on-periods − mean in off-periods, reported with intervals.
+- Source: Guyatt et al., NEJM (1986); clinical N-of-1 trial methodology.
+
+**Nudge**
+
+- Plain: here, one influence action that proposes something (an item, a reason, a way in) and leaves the choice to the person; it never arranges or does the thing.
+- Formal: an influence action `a` whose content is a proposal; each nudge counts toward the scope's intensity bound `u_max`.
+- Source: Thaler & Sunstein, Nudge (2008), used more narrowly here; Otto's "remind, surface, propose; never arrange or do".
+
 ## P
 
 **Person-stage**
@@ -188,6 +228,18 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Plain: the person at one time; a person is a series of stages.
 - Formal: `s_t` = the person's psychological state at time t (memories, beliefs, desires, intentions, character).
 - Source: Parfit (1984); Lewis, "Survival and Identity" (1976).
+
+**Pre-registration**
+
+- Plain: fixing hypotheses, success criteria and the analysis plan before collecting data, so they can't be bent to fit the results; any later change is a dated amendment.
+- Formal: none; operationally a dated, never-edited record of hypotheses, criteria and analysis made at `t < t_first_data`.
+- Source: open-science practice (Nosek et al., "The preregistration revolution", 2018).
+
+**Provable telepathy**
+
+- Plain: daemon-to-daemon communication with a guarantee that what one person's daemon tells another faithfully represents that person and is sent with their consent.
+- Formal: none yet. Sketch: a message `m` relayed for person p carries `ℓ(m) = RELAY(p)` and is sent only if `∃ r of p: active(r, t) ∧ m ∈ σ(r)`; faithfulness of m to p is measurable, not yet provable.
+- Source: Rees's working term; this project.
 
 **Provable vs measurable**
 
@@ -230,6 +282,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 - Source: source monitoring (Johnson, Hashtroudi & Lindsay 1993); information-flow labels (Denning 1976).
 
 ## T
+
+**Taste expansion**
+
+- Plain: coming to like more things, and better, across more kinds of thing, without homogenization; the aim of Rees's hedonic expansionism.
+- Formal: over a period, the set of liked items `{x : L(x, s_t) ≥ λ}` grows and spreads across more kinds, while diversity (see Homogenization) does not fall.
+- Source: Rees's hedonic expansionism.
 
 **Teach-back**
 

@@ -24,7 +24,9 @@ Notion is where the thinking happens and the repo is the formal home. When they 
 
 ## State of the repo
 
-This archive is the local scaffold, one commit (`cc6e925`) on `main`. The GitHub repo **does not exist yet**.
+Update 2026-12-03 (Claude Code): tasks 2–4 are done locally (prose spec and glossary synced, ADR 0002 written, v0 built with 22 passing tests). Task 1 is on hold: `reeswrites/provable-daemon` exists on GitHub but is **public**, so nothing has been pushed until Rees confirms it should be made private.
+
+The original scaffold was one commit (`cc6e925`) on `main`.
 
 ```
 README.md  HANDOFF.md

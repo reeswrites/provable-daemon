@@ -30,12 +30,12 @@ The spec is written prose first, then reduced: philosophical prose → controlle
 
 | Path | What it holds |
 | --- | --- |
-| `spec/philosophical-spec.md` | **Primary spec**: philosophical prose (stub; being drafted on Notion as "Philosophical spec v0 (prose)") |
+| `spec/philosophical-spec.md` | **Primary spec**: philosophical prose: 23 theses, 20 propositions (synced from Notion 2026-12-03) |
 | `spec/regimented/` | (later) The prose spec in controlled English |
 | `spec/formal/` | (later) The formal layer: TLA+ / Lean |
 | `spec/consent-spec-v0.md` | Early draft of the formal layer: invariants A1–A12 (claims C1, C2); should become derivable from the prose spec |
 | `spec/glossary.md` | Every term, with plain and formal definitions and sources, shared by all layers |
-| `daemon/` | The implementation (empty for now) |
+| `daemon/` | v0: consent rules A1–A12 as executable checks, a runtime shield, a hash-chained audit log, tests ([README](daemon/README.md)) |
 | `proofs/` | Machine-checked proofs of the spec (empty for now) |
 | `evidence/c3-n-of-1-design.md` | Pre-registered N-of-1 test design for claim C3 (beneficial) |
 | `assurance-case/README.md` | The top-level assurance case, claims C1–C5 |
@@ -45,11 +45,16 @@ The spec is written prose first, then reduced: philosophical prose → controlle
 
 ## Status
 
-Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 Claude draft (not Rees's words)") except quoted words attributed to Rees. Nothing has been built, proven or measured yet.
+Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 Claude draft (not Rees's words)") except quoted words attributed to Rees.
+
+- v0 is built: A1–A12 run as plain-Python checks with tests from the consent spec's worked example (`python3 -m unittest discover -s daemon -t daemon`). Nothing is proven or measured yet.
+- Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed.
+- No GitHub Actions workflows: checks run locally.
 
 ## Notion pages (source of truth for thinking)
 
 - [Provable daemon (project page)](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
+- [Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba)
 - [Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7)
 - [Consent spec v0 (draft)](https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7)
 - [C3 evidence: N-of-1 nudge test (draft)](https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce)
