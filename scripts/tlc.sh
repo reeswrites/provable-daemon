@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run TLC on the consent protocol. Usage: scripts/tlc.sh [MC|RedTeam]
+# Run TLC on the consent protocol. Usage: scripts/tlc.sh [MC|RedTeam|RedTeamReadOnly]
 # 🤖 Claude draft (not Rees's words).
 set -e
 CFG="${1:-MC}"

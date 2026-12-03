@@ -35,6 +35,7 @@ A1–A12 + protections + attempted-deception checks in Python, Cedar and TLA+, c
 - **A teach-back scorer** that isn't the daemon (a separate model call or Rees's own check), so A7 is real.
 - **A baseline week** before nudges start, per the [C3 design](../evidence/c3-n-of-1-design.md), so goodness has something to compare against.
 - **Placement in Otto:** per [ADR 0003](adr/0003-gate-in-otto.md): a small gate service Rees owns, one gated `send_nudge` tool as the only path to the sinks, consent copied in only on his confirmation. Free chat with hosted assistants stays outside the gate until phase 2.
+- **Read-only record and model (done in v0, 2026-12-03):** the daemon can't write the person's record or its model of the person (READONLY in Python and Cedar; `ModelOnlyTracksThePerson` in TLA+, with a red team showing the harm). In the pilot, the gate reads them through a channel no agent can write.
 - **A first threat model:** who could bypass or tamper (Otto writing to gate inputs, editing the log, mislabeling). Gate inputs computed by a component Otto can't write to; log chain anchored outside the system (e.g. a periodic hash posted somewhere the daemon can't write).
 - **Done when:** a baseline week plus a week of gated nudges are in the log, with zero bypasses and revoke tested once for real.
 - Serves: safety, powers; starts goodness (C3).
@@ -69,7 +70,7 @@ Closes the biggest real risk: conversational influence doesn't pass any gate tod
 
 ### 4. The person model and drift, done properly
 
-The theory bottleneck: everything about binding, re-consent and "good for you" rides on a model of the person (liking vs wanting, how he changes, what "deep" means).
+The theory bottleneck: everything about binding, re-consent and "good for you" rides on a model of the person (liking vs wanting, how he changes, what "deep" means). It's the one input the proofs lean on, so it starts early (the crude drift check in 1A) and runs alongside 2–3 rather than waiting for them.
 
 - Calibrate ĉ proxies (self-report, intention follow-through, journal-embedding distance, response similarity) against Rees's own judgments from 1A.
 - A liking-vs-wanting model fed by the C3 data.
@@ -104,11 +105,12 @@ Does warm-started formal search beat plain drafting for writing rules? Run both 
 ### Ongoing
 
 - **Measurement:** C3 trials, audits of declared vs actual strategies, bisimulation distance from the approved policy. Serves: goodness, and the honest-labels assumption.
+- **Model-swap re-check:** the proofs are about the core, so they survive swapping the rented model. What was measured about the old model doesn't: the honest-labels audit and the goodness measurements. A swap opens a fresh label audit and a new measurement window, and the certificate names the model it was measured with.
 - **Outside review:** invite a philosopher and a formal-methods person to red-team the spec and proofs (the repo is public). Serves: everything; catches what we can't see.
 
 ## First certificate
 
-After phase 1A plus the first C3 results: proven safety and powers for gated nudges (bounded, relative to declared labels), measured goodness for the music scope, stated assumptions, an expiry date. Renewing it = re-consent.
+After phase 1A plus the first C3 results: proven safety and powers for gated nudges (bounded, relative to declared labels), measured goodness for the music scope, stated assumptions, the rented model it was measured with, an expiry date. Renewing it = re-consent.
 
 ## Related
 

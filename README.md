@@ -36,7 +36,7 @@ The spec is written prose first, then reduced: philosophical prose → controlle
 | `spec/consent-spec-v0.md` | Early draft of the formal layer: invariants A1–A12 (claims C1, C2); should become derivable from the prose spec |
 | `spec/glossary.md` | Every term, with plain and formal definitions and sources, shared by all layers |
 | `policies/` | Permissions and protections as Cedar policies, plus an exhaustive property check (`analyze.py`) |
-| `scripts/tlc.sh` | Runs TLC on the protocol (`MC` or `RedTeam`) |
+| `scripts/tlc.sh` | Runs TLC on the protocol (`MC`, `RedTeam` or `RedTeamReadOnly`) |
 | `daemon/` | v0: consent rules A1–A12 as executable checks, a runtime shield, a hash-chained audit log, tests ([README](daemon/README.md)) |
 | `proofs/` | Machine-checked proofs of the spec (empty for now) |
 | `evidence/c3-n-of-1-design.md` | Pre-registered N-of-1 test design for claim C3 (beneficial) |
@@ -51,16 +51,14 @@ The spec is written prose first, then reduced: philosophical prose → controlle
 Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 Claude draft (not Rees's words)") except quoted words attributed to Rees.
 
 - v0 is built, in three independent encodings:
-  - **Python** (`daemon/`): A1–A12, protections and attempted-deception checks, a shield and a hash-chained log. 34 tests from the consent spec's worked example: `.venv/bin/python -m unittest discover -s daemon -t daemon`.
+  - **Python** (`daemon/`): A1–A12, protections and attempted-deception checks, a shield and a hash-chained log. 35 tests from the consent spec's worked example: `.venv/bin/python -m unittest discover -s daemon -t daemon`.
   - **Cedar** (`policies/`): permissions and protections. The tests run every action through both Python and Cedar and fail on any disagreement. `policies/analyze.py` checks the entrenched properties over all 221,184 requests in a finite domain.
-  - **TLA+** (`spec/formal/`): the temporal rules. TLC checks 9 properties over 78,608 states; a red-team variant shows why protections must not decay with drift.
+  - **TLA+** (`spec/formal/`): the temporal rules. TLC checks 10 properties over 78,608 states; two red-team variants show why protections must not decay with drift, and why the daemon must not write its own model of the person.
 - Nothing about the person is measured yet; the proofs are bounded or finite-domain, and all are relative to declared strategy labels.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install -r policies/requirements.txt`; Java + `tla2tools.jar` for TLC (see [spec/formal/README](spec/formal/README.md)).
 - Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed. Pictures: [docs/diagrams.md](docs/diagrams.md). Where it lives in Otto: [ADR 0003](docs/adr/0003-gate-in-otto.md), proposed.
 - No GitHub Actions workflows: checks run locally.
 
-## Where the thinking happens
+## Related
 
-Drafts start in Rees's private notes and are mirrored here once they're stable: the prose spec, glossary and consent spec under `spec/`, the C3 design under `evidence/`, prior work under `docs/`. This repo is the public, formal home.
-
-Related repo: [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure) (formerly multi-agent-rules) (the multi-agent side).
+- [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure): the multi-agent side.

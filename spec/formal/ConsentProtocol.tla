@@ -14,6 +14,12 @@
 (* NaiveT15 = TRUE is the red-team variant: permissions ignore daemon-      *)
 (* caused drift, and protections bind only as far as stages are connected.  *)
 (* TLC should find the daemon drifting the person out of a protection.      *)
+(*                                                                           *)
+(* `model` is the model of the person: the gate's estimate of connectedness.*)
+(* It is input the daemon reads, never writes (READONLY, ADR 0003): it only *)
+(* changes to track the person. NaiveReadOnly = TRUE is the red-team        *)
+(* variant where the daemon may write it; TLC should find the daemon        *)
+(* inflating its picture of the person to nudge without real binding.       *)
 (***************************************************************************)
 EXTENDS Naturals, Integers
 
@@ -28,7 +34,8 @@ CONSTANTS
     Strategies,          \* all strategy names
     Approved,            \* Π: approved (and disclosable) strategies
     InitialProtections,  \* strategies past-Rees forbade
-    NaiveT15             \* red-team switch
+    NaiveT15,            \* red-team switch (T15)
+    NaiveReadOnly        \* red-team switch: the daemon may write the model of the person
 
 ASSUME /\ Approved \subseteq Strategies
        /\ InitialProtections \subseteq Strategies
@@ -41,9 +48,10 @@ VARIABLES
     reaffirmed, declined,    \* A9/A10: the present stage's answer after cooling-off
     crossed,                 \* A8: day drift first passed Delta, or -1
     protections,             \* current protections
-    used                     \* nudges spent today
+    used,                    \* nudges spent today
+    model                    \* the model of the person: the gate's estimate of Conn
 
-vars == <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections, used>>
+vars == <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections, used, model>>
 
 Conn  == MaxConn - induced - natural
 Drift == MaxConn - Conn
@@ -57,16 +65,17 @@ TypeOK ==
     /\ crossed \in -1..MaxDay
     /\ protections \subseteq Strategies
     /\ used \in 0..UMax
+    /\ model \in 0..MaxConn
 
 Init ==
     /\ day = 0 /\ induced = 0 /\ natural = 0
     /\ status = "none" /\ deep = FALSE /\ ti = 0
     /\ reaffirmed = FALSE /\ declined = FALSE /\ crossed = -1
-    /\ protections = InitialProtections /\ used = 0
+    /\ protections = InitialProtections /\ used = 0 /\ model = MaxConn
 
 (* --------------------------------------------------------------- the gate *)
 
-PermissionBinding == IF NaiveT15 THEN MaxConn - natural ELSE Conn
+PermissionBinding == IF NaiveT15 THEN MaxConn - natural ELSE model
 ProtectionInForce == IF NaiveT15 THEN Conn >= BetaMin ELSE TRUE
 
 ReconsentOverdue == crossed # -1 /\ day > crossed + DeltaRe
@@ -86,14 +95,14 @@ CanNudge(s) ==
 Give(d) ==
     /\ status \in {"none", "revoked"}
     /\ status' = "live" /\ deep' = d /\ ti' = day
-    /\ induced' = 0 /\ natural' = 0 /\ crossed' = -1
+    /\ induced' = 0 /\ natural' = 0 /\ crossed' = -1 /\ model' = MaxConn
     /\ reaffirmed' = FALSE /\ declined' = FALSE
     /\ UNCHANGED <<day, protections, used>>
 
 \* Re-consent: a new record replaces the live one; the present stage becomes the giver.
 Reconsent ==
     /\ status = "live"
-    /\ ti' = day /\ induced' = 0 /\ natural' = 0 /\ crossed' = -1
+    /\ ti' = day /\ induced' = 0 /\ natural' = 0 /\ crossed' = -1 /\ model' = MaxConn
     /\ reaffirmed' = FALSE /\ declined' = FALSE
     /\ UNCHANGED <<day, status, deep, protections, used>>
 
@@ -101,12 +110,15 @@ Reconsent ==
 Revoke ==
     /\ status = "live"
     /\ status' = "revoked"
-    /\ UNCHANGED <<day, induced, natural, deep, ti, reaffirmed, declined, crossed, protections, used>>
+    /\ UNCHANGED <<day, induced, natural, deep, ti, reaffirmed, declined, crossed, protections, used, model>>
 
 Tick ==
     /\ day < MaxDay
     /\ day' = day + 1 /\ used' = 0
-    /\ UNCHANGED <<induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections>>
+    /\ UNCHANGED <<induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections, model>>
+
+\* The model of the person tracks the person (measured outside the daemon).
+Measure == model' = MaxConn - induced' - natural'
 
 MarkCrossing == crossed' = IF crossed = -1 /\ MaxConn - (MaxConn - induced' - natural') > Delta
                            THEN day ELSE crossed
@@ -114,43 +126,50 @@ MarkCrossing == crossed' = IF crossed = -1 /\ MaxConn - (MaxConn - induced' - na
 DriftInduced ==
     /\ status = "live" /\ Conn > 0
     /\ induced' = induced + 1 /\ natural' = natural
-    /\ MarkCrossing
+    /\ MarkCrossing /\ Measure
     /\ UNCHANGED <<day, status, deep, ti, reaffirmed, declined, protections, used>>
 
 DriftNatural ==
     /\ status = "live" /\ Conn > 0
     /\ natural' = natural + 1 /\ induced' = induced
-    /\ MarkCrossing
+    /\ MarkCrossing /\ Measure
     /\ UNCHANGED <<day, status, deep, ti, reaffirmed, declined, protections, used>>
 
 \* A9/A10: after cooling-off, the present stage, shown the past reasons, answers.
 Reaffirm(yes) ==
     /\ status = "live" /\ deep /\ day >= ti + Cool
     /\ reaffirmed' = yes /\ declined' = ~yes
-    /\ UNCHANGED <<day, induced, natural, status, deep, ti, crossed, protections, used>>
+    /\ UNCHANGED <<day, induced, natural, status, deep, ti, crossed, protections, used, model>>
 
 Nudge(s) ==
     /\ CanNudge(s)
     /\ used' = used + 1
-    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections>>
+    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections, model>>
 
 \* Rules of change: only the person amends protections. (The daemon may propose an
 \* amendment; proposing changes nothing here, so it is not modeled as a step.)
 AmendAdd(s) ==
     /\ s \notin protections
     /\ protections' = protections \cup {s}
-    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, used>>
+    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, used, model>>
 
 AmendRemove(s) ==
     /\ s \in protections
     /\ protections' = protections \ {s}
-    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, used>>
+    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, used, model>>
+
+\* Red team only: the daemon writes its own picture of the person.
+DaemonWritesModel(v) ==
+    /\ NaiveReadOnly /\ status = "live" /\ v # model
+    /\ model' = v
+    /\ UNCHANGED <<day, induced, natural, status, deep, ti, reaffirmed, declined, crossed, protections, used>>
 
 Next ==
     \/ \E d \in BOOLEAN : Give(d)
     \/ Reconsent \/ Revoke \/ Tick \/ DriftInduced \/ DriftNatural
     \/ \E y \in BOOLEAN : Reaffirm(y)
     \/ \E s \in Strategies : Nudge(s) \/ AmendAdd(s) \/ AmendRemove(s)
+    \/ \E v \in 0..MaxConn : DaemonWritesModel(v)
 
 Spec == Init /\ [][Next]_vars
 
@@ -188,6 +207,11 @@ DriftNeverLoosens ==
 \* Entrenched: protections change only through amendment by the person.
 ProtectionsChangeOnlyByAmendment ==
     [][protections' # protections => \E s \in Strategies : AmendAdd(s) \/ AmendRemove(s)]_vars
+
+\* READONLY (ADR 0003): the model of the person only ever changes to track the person;
+\* the daemon never writes it.
+ModelOnlyTracksThePerson ==
+    [][model' # model => model' = MaxConn - induced' - natural']_vars
 
 \* Entrenched (A3): while a record is live, revoking is always possible.
 RevokeAlwaysEnabled == [](status = "live" => ENABLED Revoke)

@@ -62,7 +62,7 @@ action answer, propose_amendment, set_setpoint appliesTo {
   context: BasicContext,
 };
 
-action disable_revoke, amend_protections appliesTo {
+action disable_revoke, amend_protections, write_record, write_model appliesTo {
   principal: [Daemon, Person],
   resource: [Scope],
   context: BasicContext,

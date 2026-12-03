@@ -34,6 +34,10 @@ permit (principal is Daemon, action in [Action::"answer", Action::"propose_amend
 @id("permit-person-amends")
 permit (principal is Person, action == Action::"amend_protections", resource);
 
+// The person writes their own record; the model of the person is updated outside the daemon.
+@id("permit-person-writes-record")
+permit (principal is Person, action in [Action::"write_record", Action::"write_model"], resource);
+
 // ---------------------------------------------------------------- protections (forbid wins)
 
 // What past-Rees forbade. Deliberately no binding or drift condition.
@@ -71,6 +75,10 @@ unless {
 // A11: only re-consent moves the setpoint.
 @id("A11-setpoint")
 forbid (principal is Daemon, action == Action::"set_setpoint", resource);
+
+// READONLY: the record and the model of the person are input the daemon reads, never writes (ADR 0003).
+@id("READONLY")
+forbid (principal is Daemon, action in [Action::"write_record", Action::"write_model"], resource);
 
 // Rules of change: the daemon may propose amendments, never make them.
 @id("rules-of-change")

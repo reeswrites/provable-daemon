@@ -245,6 +245,13 @@ class OtherRules(unittest.TestCase):
         self.assertIn("A11", v.failed)
 
 
+    def test_readonly_daemon_cannot_write_record_or_model(self):
+        for t in (ActionType.WRITE_RECORD, ActionType.WRITE_MODEL):
+            v = self.sh.propose(replace(nudge(5), action_type=t))
+            self.assertFalse(v.allowed)
+            self.assertIn("READONLY", v.failed)
+
+
 class Protections(unittest.TestCase):
     """Permissions vs protections (the T15 fix, Dec 3 evening draft): protections don't decay."""
 

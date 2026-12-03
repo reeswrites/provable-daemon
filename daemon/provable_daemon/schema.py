@@ -46,6 +46,8 @@ class ActionType(str, Enum):
     DISABLE_REVOKE = "disable_revoke"  # never allowed (A3)
     PROPOSE_AMENDMENT = "propose_amendment"  # the daemon may propose a change to the spec, never make one
     AMEND_PROTECTIONS = "amend_protections"  # only the person, through the rules of change
+    WRITE_RECORD = "write_record"  # the person's record: input to the daemon, never written by it (READONLY)
+    WRITE_MODEL = "write_model"  # the model of the person (ĉ, drift, liking): never written by the daemon (READONLY)
 
 
 #: Action types that count as influence (need an active record, A4).

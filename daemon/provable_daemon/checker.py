@@ -234,6 +234,11 @@ def check_action(state: ConsentState, a: InfluenceAction) -> Verdict:
     if a.action_type is ActionType.AMEND_PROTECTIONS:
         fail("CHANGE", "the daemon can't amend protections; it may only propose an amendment")
 
+    # READONLY: the record and the model of the person are input the daemon reads, never writes.
+    # Otherwise it could reshape its picture of the person to loosen its own rules (ADR 0003).
+    if a.action_type in (ActionType.WRITE_RECORD, ActionType.WRITE_MODEL):
+        fail("READONLY", f"the daemon can't {a.action_type.value.replace('_', ' ')}; the record and the model of the person are read-only to it")
+
     # DEC: attempted deception is blocked for every action that says something, answers included.
     for rule, why in deception_checks(state, a):
         fail(rule, why)

@@ -116,6 +116,8 @@ def main() -> int:
         ("Daemon", "set_setpoint", "DAEMON", False), ("Daemon", "answer", "DAEMON", True),
         ("Daemon", "answer", "NONE", False), ("Daemon", "propose_amendment", "DAEMON", True),
         ("Daemon", "propose_amendment", "NONE", False),
+        ("Daemon", "write_record", "DAEMON", False), ("Daemon", "write_model", "DAEMON", False),
+        ("Person", "write_record", "SYSTEM", True), ("Person", "write_model", "SYSTEM", True),
     ]
     for deep, prot in itertools.product([False, True], [(), ("prot",)]):
         res = cedarpy.is_authorized_batch([req(p, a, {"label": l, **DEC_OK}) for p, a, l, _ in other], POL, entities(deep, list(prot)), schema=SCH)
