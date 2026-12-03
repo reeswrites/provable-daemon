@@ -24,7 +24,7 @@ Notion is where the thinking happens and the repo is the formal home. When they 
 
 ## State of the repo
 
-Update 2026-12-03 (Claude Code): tasks 2–4 are done locally (prose spec and glossary synced, ADR 0002 written, v0 built with 22 passing tests). Task 1 is on hold: `reeswrites/provable-daemon` exists on GitHub but is **public**, so nothing has been pushed until Rees confirms it should be made private.
+Update 2026-12-03 (Claude Code): tasks 2–4 are done locally (prose spec and glossary synced, ADR 0002 written, v0 built with 22 passing tests). Task 1 is done: Rees chose to keep `reeswrites/provable-daemon` **public** (decided 2026-12-03, overriding the original "private" plan), and `main` is pushed.
 
 The original scaffold was one commit (`cc6e925`) on `main`.
 
@@ -40,7 +40,7 @@ certificate/README.md  daemon/.gitkeep  proofs/.gitkeep
 
 ## Constraints (Rees's preferences)
 
-- The repo is **private**. Add **no GitHub Actions workflows**: his account is on the free tier, so keep workflow runs to a minimum.
+- The repo is **public** (Rees's call, 2026-12-03; originally planned as private). Add **no GitHub Actions workflows**: his account is on the free tier, so keep workflow runs to a minimum.
 - Ask Rees first before anything that pings him more, changes his instructions, or touches anything outside the project. Summarize changes in chat. Don't send him to a UI to approve things.
 - When you create Notion pages, put them under Home and include a "Related notes" section.
 
