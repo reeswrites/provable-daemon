@@ -43,6 +43,12 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 
 ## B
 
+**Best interest (fiduciary duty)**
+
+- Plain: acting for the person the way a good doctor, lawyer or trustee must: **loyalty** (their interests, no one else's, no hidden conflicts), **care** (competent, does the homework, good suggestions), **candor** (tells them what matters, including downsides and changes). Judged on process, not results; always within what the person consented to, never overriding it.
+- Formal: candidate claim C6. Process parts provable (no objective but the person's endorsed ones; record consulted; acted only above the success bar; deception checks passed); outcome parts measured (calibration, liking on reflection, wanting not increased).
+- Source: Lange, "AI Alignment and Fiduciary Obligation" (2026); fiduciary law (duties of loyalty, care, candor); 🤖 Claude draft, candidate, Dec 3 night, from Rees's "acting in your best interest".
+
 **Binding strength**
 
 - Plain: how much a consent record given by one stage still binds a later stage.

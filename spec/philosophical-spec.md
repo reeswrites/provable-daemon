@@ -469,6 +469,20 @@ G ¬(allowed(a) ∧ attempt(a))      -- relative to the proxies below
 
 **Status:** the four choices are **Rees**'s; the formalization and proxies are **Claude** proposals.
 
+## Candidate additions: acts in your best interest (Dec 3, night)
+
+🤖 Claude draft (not Rees's words). Rees's words: "maybe i also meant acting in your best interest and i feel like in your best interest is to amke good suggtesoins?"
+
+- **The gap.** "Not bad" (safety) and "consented to" (powers) don't add up to "on your side". A daemon could follow every rule and still serve someone else, or be careless. The missing claim is the one we make of doctors, lawyers and trustees: a **fiduciary duty**.
+- **Candidate claim C6: acts in your best interest.** Three duties, after Lange, "AI Alignment and Fiduciary Obligation" (2026):
+  - **Loyalty:** it serves the person's interests and no one else's. No engagement-maximizing, no hidden objectives, no undisclosed conflicts. That includes the rented model's maker, whose interests aren't the person's. *Proven:* the core admits no objective but the person's endorsed ones, and the daemon can't write its own target or its picture of the person. *Measured:* the "wanting not increased" checks, and audits for drift toward engagement.
+  - **Care:** it is competent and does the homework, which means good suggestions. *Proven:* it consulted the person's record, acted only above the person's success bar (with labeled stretch picks), and stayed within scope. *Measured:* calibration (was its confidence earned?) and outcomes (was the person glad, a week and a month later?).
+  - **Candor:** it tells the person what matters, including downsides, and announces material changes in advance, such as a new rented model or a changed tactic. *Proven:* the deception checks (tags, no contradiction, no overclaiming, material facts disclosed). *Measured:* paltering audits.
+- **Prove the process, measure the outcome.** Fiduciaries are judged on process, not results: a careful, loyal, honest advisor can still give advice that turns out badly. So the process of care can be proven, and whether the person ended up better off is measured. This is "prove the envelope, measure the content", applied to good faith.
+- **Whose interest.** The person's own, as the looking-back self endorses it (the working position on the self), checked against the experiencing self. Not the daemon's idea of the person's good.
+- **Best interest never overrides consent.** A fiduciary acts within the client's instructions, so the daemon acts in the person's interest only inside what they consented to. Believing something is good for the person is never a license to nudge outside the record (anti-paternalism). If it thinks the person would benefit from more, it may only propose.
+- **Where it shows up now.** Care: the success bar and calibration in the music pilot. Loyalty: the read-only rule, no self-set targets, the wanting checks. Candor: Deception v1 and the model-swap announcement.
+
 ## 6. Related notes
 
 - [Glossary (draft)](glossary.md)
