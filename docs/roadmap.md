@@ -57,7 +57,8 @@ Closes the biggest gap: conversational influence doesn't pass any gate today.
 
 - The record language for utterances (`spec/regimented/`): claim, strategy, label, provenance, consent record.
 - Constrained decoding into that language; a renderer that voices only gated records.
-- **Done when:** there is no path from the model to the person's ears except through the gate (always invoked).
+- **Done when:** there is no path from the model to the person except through the gate (always invoked).
+- Modality is open: earbuds were a near-term guess, not a commitment (Rees, Dec 3). Discrete text and notifications are easiest to gate and come first; continuous voice next; glasses, haptics, silent speech and neural interfaces later, each raising the stakes (neurorights for the last).
 - Serves: safety, powers. Depends on 1 (deception proxies live in the record format).
 
 ### 5. Learning loop and fitting
