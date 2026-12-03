@@ -1,0 +1,59 @@
+# Provable daemon
+
+A daemon is a personal AI agent, heard as a voice through earbuds, that fits itself to one person and gently advises them (an AI tulpa). This project asks what has to be proven or measured to show that such a daemon is good for the person and consented to, including consent to the ways it changes them. The approach is an assurance case: prove the envelope (the daemon is controllable and not manipulative) with formal methods, and measure the content (it is beneficial, keeps the self, and is fair to others) with per-person evidence, with the measurer independent of the daemon.
+
+In Rees's words: "what are the philosophical underpinnings and scientific, mathematical, logical underpinnings necessary for this kind of provable ethics that a tulpa is good for you, and what it means to consent, all that jazz"
+
+Started 2026-12-03. Notion stays the thinking space; this repo is the formal home (see [ADR 0001](docs/adr/0001-certificate-shape.md)).
+
+## How we got here (the chain)
+
+Rees's words: "this is such a cool chain i def want record of that"
+
+🤖 Claude recap (not Rees's words):
+
+1. **Chen's post.** Writing feels sacred to her, yet she splits "having ideas" from "expressing them." My point: if both are skills, both can be replaced by AI.
+2. **Outsourcing thought.** Nobody thinks unshaped, so the question became what makes shaping bad: pull toward the average, agreeableness, one voice reaching everyone.
+3. **The experience machine, inverted.** Outsourcing gives contact with reality without the experience of producing the thought. Meditation showed thoughts already arrive unauthored; endorsement is what makes them mine.
+4. **The mirror.** Thinking with AI is a mirror that changes what it shows: I take in nearby versions of myself and become them.
+5. **Is it good?** Therapist frame → provably good agent. Trust it as a teacher (Raz + Hills); expanding understanding matters where the good is made of understanding.
+6. **"Mine."** The intuition is mostly bias. Inside: endorsement matters. Outside: honesty about authorship (text as evidence of care, mind or skill).
+7. **Consent and the self.** You can't fully consent to becoming someone else (Paul, Parfit), so consent is renewed over time and weakens as you change.
+8. **Daemons.** Personal ideal advisors that talk to each other (provable telepathy), heard through earbuds: an AI tulpa. Consensual PID control; neurorights.
+9. **The project.** What has to be proven or measured to show a daemon is good for you and consented to.
+
+(In the recap, "my"/"I" refer to Rees; the recap is Claude's.)
+
+## Layout
+
+The spec is written prose first, then reduced: philosophical prose → controlled natural language → formal logic.
+
+| Path | What it holds |
+| --- | --- |
+| `spec/philosophical-spec.md` | **Primary spec**: philosophical prose (stub; being drafted on Notion as "Philosophical spec v0 (prose)") |
+| `spec/regimented/` | (later) The prose spec in controlled English |
+| `spec/formal/` | (later) The formal layer: TLA+ / Lean |
+| `spec/consent-spec-v0.md` | Early draft of the formal layer: invariants A1–A12 (claims C1, C2); should become derivable from the prose spec |
+| `spec/glossary.md` | Every term, with plain and formal definitions and sources, shared by all layers |
+| `daemon/` | The implementation (empty for now) |
+| `proofs/` | Machine-checked proofs of the spec (empty for now) |
+| `evidence/c3-n-of-1-design.md` | Pre-registered N-of-1 test design for claim C3 (beneficial) |
+| `assurance-case/README.md` | The top-level assurance case, claims C1–C5 |
+| `certificate/README.md` | Planned certificate bundle format |
+| `docs/prior-work.md` | Prior work and novelty check |
+| `docs/adr/` | Architecture decision records |
+
+## Status
+
+Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 Claude draft (not Rees's words)") except quoted words attributed to Rees. Nothing has been built, proven or measured yet.
+
+## Notion pages (source of truth for thinking)
+
+- [Provable daemon (project page)](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
+- [Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7)
+- [Consent spec v0 (draft)](https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7)
+- [C3 evidence: N-of-1 nudge test (draft)](https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce)
+- [Prior work and novelty check](https://www.notion.so/42b3f93ca2bc81568337c6ea3f222b06)
+- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d) (origin note; assurance case draft)
+
+Related repo: [reeswrites/multi-agent-rules](https://github.com/reeswrites/multi-agent-rules) (the multi-agent side).
