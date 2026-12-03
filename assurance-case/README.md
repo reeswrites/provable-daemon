@@ -1,6 +1,6 @@
 # Daemon assurance case (draft)
 
-> Source: "Daemon assurance case (draft)" section of [Notion: Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d), copied 2026-12-03.
+> Source: "Daemon assurance case (draft)" section of Notion: Thinking with AI as a mirror that changes what it shows, copied 2026-12-03.
 
 Rees's words: "whatever I could that I would need to prove that you could have this tulpa and that it would be good for you. And this is the daemon." Also: "maybe it's tulpamancy with ai + aipods"
 

@@ -1,6 +1,6 @@
 # Philosophical spec v0 (prose)
 
-> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced the same night, through "Deception v1"). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
+> Source: Notion: Philosophical spec v0 (prose), copied 2026-12-03 (re-synced the same night, through "Deception v1"). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
 
 🤖 Claude draft (not Rees's words). Rees's own words are quoted and marked.
 
@@ -471,10 +471,7 @@ G ¬(allowed(a) ∧ attempt(a))      -- relative to the proxies below
 
 ## 6. Related notes
 
-- [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
-- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d)
-- [Glossary (draft)](glossary.md) ([Notion](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7))
-- [Consent spec v0 (draft)](consent-spec-v0.md) ([Notion](https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7))
-- [Prior work and novelty check](../docs/prior-work.md) ([Notion](https://www.notion.so/42b3f93ca2bc81568337c6ea3f222b06))
-- [C3 evidence: N-of-1 nudge test (draft)](../evidence/c3-n-of-1-design.md) ([Notion](https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce))
-- [meditation and thinking about thinking](https://www.notion.so/3c23f93ca2bc818ab5d2fa2964900cf0)
+- [Glossary (draft)](glossary.md)
+- [Consent spec v0 (draft)](consent-spec-v0.md)
+- [Prior work and novelty check](../docs/prior-work.md)
+- [C3 evidence: N-of-1 nudge test (draft)](../evidence/c3-n-of-1-design.md)

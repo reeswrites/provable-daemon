@@ -20,15 +20,7 @@ The spec has three layers: **philosophical prose spec → regimented (controlled
 
 ## Sources of truth (Notion, under Home → Provable daemon)
 
-| Page | URL |
-|---|---|
-| Project page (chain of ideas, layers, working positions) | https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28 |
-| Philosophical spec v0 (prose): 23 theses, 20 propositions | https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba |
-| Glossary (draft) | https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7 |
-| Consent spec v0: rules A1–A12 | https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7 |
-| C3 evidence: N-of-1 music nudge test | https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce |
-| Prior work and novelty check | https://www.notion.so/42b3f93ca2bc81568337c6ea3f222b06 |
-| Origin note (full thread, assurance case draft) | https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d |
+The Notion pages (project page, prose spec, glossary, consent spec, C3 design, prior work, origin note) are private; their content is mirrored in this repo.
 
 Notion is where the thinking happens and the repo is the formal home. When they diverge, sync from Notion, and update docs as part of every change.
 

@@ -1,6 +1,6 @@
 # C3 evidence: N-of-1 nudge test (draft)
 
-> Source: [Notion: C3 evidence: N-of-1 nudge test (draft)](https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce), copied 2026-12-03.
+> Source: Notion: C3 evidence: N-of-1 nudge test (draft), copied 2026-12-03.
 
 ## 🤖 Claude draft (not Rees's words)
 
@@ -137,11 +137,3 @@ The three measures follow the Remembering Liking doc (pull before, moment and ri
 
 ## Related notes
 
-- [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28): parent project and assurance case (C3)
-- [Pleasure Menu](https://www.notion.so/3de3f93ca2bc81ac979cef4b91604b31): includes the Dread log (predicted vs actual) and the music "To try" items
-- [Remembering Liking (Claude Doc)](https://claude.ai/artifact/WMwG6TJtEZorK48p6w8q2q): three measures, Gotchas, Phase 0 format, open experiments
-- [Remembering Liking and liking capture](https://www.notion.so/4223f93ca2bc8179b025cfcd51129e14): attention thread (no nagging, untagged entries count)
-- [Otto architecture: owned memory, model of me, agents by job](https://www.notion.so/4283f93ca2bc81e6b3e4e81be2d0e96d): routines, Kairos pull nudges, check-in rotation, Measuring and Goodhart, "never arrange or do"
-- [Outing log: expected vs. actual](https://www.notion.so/4293f93ca2bc8153a78ed06ac77d2f7b): related forecast-vs-actual data
-- [Dread log added to Remembering Liking](https://www.notion.so/4293f93ca2bc81bc8f24ec1c466fca8f): precedent for a plain table with no new fields
-- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d): origin note

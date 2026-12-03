@@ -59,16 +59,8 @@ Everything here is a draft. All content so far is Claude-drafted (labeled "🤖 
 - Architecture: [ADR 0002](docs/adr/0002-architecture.md) (generate → constrain → verify → measure), proposed. Pictures: [docs/diagrams.md](docs/diagrams.md). Where it lives in Otto: [ADR 0003](docs/adr/0003-gate-in-otto.md), proposed.
 - No GitHub Actions workflows: checks run locally.
 
-## Notion pages (source of truth for thinking)
+## Where the thinking happens
 
-These live in Rees's private Notion workspace, so the links only open for him. Everything that matters is mirrored in this repo: the prose spec, glossary and consent spec under `spec/`, the C3 design under `evidence/`, prior work under `docs/`.
-
-- [Provable daemon (project page)](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
-- [Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba)
-- [Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7)
-- [Consent spec v0 (draft)](https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7)
-- [C3 evidence: N-of-1 nudge test (draft)](https://www.notion.so/42b3f93ca2bc81829afdd44e60804fce)
-- [Prior work and novelty check](https://www.notion.so/42b3f93ca2bc81568337c6ea3f222b06)
-- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d) (origin note; assurance case draft)
+Drafts start in Rees's private notes and are mirrored here once they're stable: the prose spec, glossary and consent spec under `spec/`, the C3 design under `evidence/`, prior work under `docs/`. This repo is the public, formal home.
 
 Related repo: [reeswrites/collective-pleasure](https://github.com/reeswrites/collective-pleasure) (formerly multi-agent-rules) (the multi-agent side).

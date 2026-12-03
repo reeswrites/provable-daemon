@@ -1,6 +1,6 @@
 # Roadmap
 
-🤖 Claude draft (not Rees's words). Written 2026-12-03 night, reordered the same night at Rees's request ("is there perhaps a better order or things that we are missing?"); mirrored on the [Notion project page](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28). Order is a proposal: Rees decides.
+🤖 Claude draft (not Rees's words). Written 2026-12-03 night, reordered the same night at Rees's request ("is there perhaps a better order or things that we are missing?"); mirrored on the Notion project page. Order is a proposal: Rees decides.
 
 The aim, from the prose spec's "what can be proven" additions: a **conditional, personal, expiring certificate** with three parts. **Safety:** certain bad things can't happen (proven). **Powers:** the person can always stop it, know its voice, set the target, see the record, change the rules (proven). **Goodness:** evidence it is good for this person, to this degree, as of this date (measured). Each phase below says which of the three it serves. Pictures: [diagrams](diagrams.md).
 

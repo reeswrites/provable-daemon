@@ -1,6 +1,6 @@
 # Consent spec v0 (draft)
 
-> Source: [Notion: Consent spec v0 (draft)](https://www.notion.so/42b3f93ca2bc81d8a278fb821ba1c0a7), copied 2026-12-03.
+> Source: Notion: Consent spec v0 (draft), copied 2026-12-03.
 
 🤖 Claude draft (not Rees's words)
 
@@ -155,7 +155,5 @@ Scope: music (a **growth edge** for Rees). Parameters: `f(c) = c`, `β_min = 0.7
 
 ## Related notes
 
-- [Glossary (draft)](glossary.md) ([Notion](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7))
-- [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
-- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d)
+- [Glossary (draft)](glossary.md)
 - Repo: [multi-agent-rules](https://github.com/reeswrites/collective-pleasure)

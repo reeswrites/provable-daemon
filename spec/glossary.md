@@ -1,6 +1,6 @@
 # Glossary (draft)
 
-> Source: [Notion: Glossary (draft)](https://www.notion.so/42b3f93ca2bc81efab10c4bca5b84db7), copied 2026-12-03; re-synced the same day (through the Deception v1 entries: Deception, Attempted deception, Material). Known gap, kept as on Notion: `active` uses `window(r)`, while the consent spec uses `window(σ)`, which is the correct form.
+> Source: Notion: Glossary (draft), copied 2026-12-03; re-synced the same day (through the Deception v1 entries: Deception, Attempted deception, Material). Known gap, kept as on Notion: `active` uses `window(r)`, while the consent spec uses `window(σ)`, which is the correct form.
 
 🤖 Claude draft (not Rees's words)
 
@@ -335,5 +335,3 @@ Every term used in the Provable daemon pages, alphabetized. Each entry: plain de
 
 ## Related notes
 
-- [Provable daemon](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28)
-- [Thinking with AI as a mirror that changes what it shows](https://www.notion.so/42b3f93ca2bc8170a61bcd8a0d3bf28d)

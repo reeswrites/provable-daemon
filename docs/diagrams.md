@@ -1,6 +1,6 @@
 # Diagrams
 
-🤖 Claude draft (not Rees's words). Drawn 2026-12-03; mirrored on the [Notion project page](https://www.notion.so/42b3f93ca2bc8109a11ffa06a0a56a28). Shows the architecture of [ADR 0002](adr/0002-architecture.md) and how the v0 claims are checked.
+🤖 Claude draft (not Rees's words). Drawn 2026-12-03; mirrored on the Notion project page. Shows the architecture of [ADR 0002](adr/0002-architecture.md) and how the v0 claims are checked.
 
 ## 1. Architecture: where the trusted line sits
 
