@@ -4,5 +4,5 @@ __pycache__/
 audit*.jsonl
 .venv/
 # TLC output
-spec/formal/*_TTrace_*.tla
+spec/formal/*_TTrace_*
 spec/formal/states/
