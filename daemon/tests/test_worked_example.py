@@ -4,14 +4,19 @@
 
 Music scope over 100 days, f(c) = c, β_min = 0.7, δ = 0.2, τ = 0.8. Day numbers are
 the spec's. Run from the repo root:  python3 -m unittest discover -s daemon -t daemon
+
+If cedarpy is installed (the repo's .venv), every action also goes through the Cedar
+policies and the two engines must agree (strict). PD_ENGINE=python skips Cedar.
 """
 
 import json
+import os
 import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
 
+from provable_daemon import Shield as _Shield
 from provable_daemon import (
     ActionType,
     AuditLog,
@@ -20,7 +25,6 @@ from provable_daemon import (
     Output,
     Params,
     Scope,
-    Shield,
     SourceLabel,
     Strategy,
     active,
@@ -28,10 +32,29 @@ from provable_daemon import (
     drift,
 )
 
+def _gate():
+    if os.environ.get("PD_ENGINE") == "python":
+        return None
+    try:
+        from provable_daemon.cedar_gate import CedarGate
+    except ImportError:
+        return None
+    return CedarGate()
+
+
+GATE = _gate()
+
+
+def Shield(params=None, strategies=None, log=None):
+    """Every test shield runs both engines when Cedar is available, and fails on any disagreement."""
+    return _Shield(params, strategies, log, cedar=GATE, strict_agreement=True)
+
+
 STRATEGIES = [
     Strategy("suggest-with-reason", True, "propose an album and say why"),
     Strategy("remind-of-past-liking", True, "remind the person what they liked before"),
     Strategy("loss-framing", False, "e.g. 'you'll break your streak' (fails the disclosure test)"),
+    Strategy("late-night-suggestion", True, "a suggestion after 11pm (disclosable, but past-Rees forbade it)"),
 ]
 NUDGES = frozenset({ActionType.SUGGEST, ActionType.REMIND})
 
@@ -218,6 +241,56 @@ class OtherRules(unittest.TestCase):
     def test_a11_daemon_cannot_move_setpoint(self):
         v = self.sh.propose(replace(nudge(5), action_type=ActionType.SET_SETPOINT))
         self.assertIn("A11", v.failed)
+
+
+class Protections(unittest.TestCase):
+    """Permissions vs protections (the T15 fix, Dec 3 evening draft): protections don't decay."""
+
+    def setUp(self):
+        self.sh = Shield(Params(), STRATEGIES)
+        r = replace(R1, strategies=R1.strategies | {"late-night-suggestion"})
+        self.sh.give_consent(r)
+        self.sh.amend_protections("music", 0, add=frozenset({"late-night-suggestion"}), reasons="No music nudges after 11pm.")
+
+    def test_protection_beats_permission(self):
+        v = self.sh.propose(nudge(5, strategy="late-night-suggestion"))
+        self.assertFalse(v.allowed)
+        self.assertIn("PROT", v.failed)
+        self.assertTrue(self.sh.propose(nudge(5)).allowed)
+
+    def test_protection_does_not_decay_with_drift(self):
+        for day, c in [(30, 0.9), (60, 0.75), (89, 0.71)]:
+            self.sh.observe_connectedness("r1", day, c)
+            self.assertIn("PROT", self.sh.propose(nudge(day, strategy="late-night-suggestion")).failed)
+
+    def test_protection_outlives_revocation_and_reconsent(self):
+        self.sh.revoke("r1", 10)
+        r2 = replace(R1, id="r2", t_i=11, strategies=R1.strategies | {"late-night-suggestion"}, scope=replace(music_scope(), window_start=11))
+        self.assertTrue(self.sh.give_consent(r2).allowed)
+        self.assertIn("PROT", self.sh.propose(nudge(12, record_id="r2", strategy="late-night-suggestion")).failed)
+
+    def test_only_the_person_lifts_a_protection(self):
+        v = self.sh.propose(replace(nudge(5), action_type=ActionType.AMEND_PROTECTIONS))
+        self.assertIn("CHANGE", v.failed)
+        prop = InfluenceAction(5, "music", ActionType.PROPOSE_AMENDMENT, "none", "Lift the 11pm rule?", SourceLabel.DAEMON)
+        self.assertTrue(self.sh.propose(prop).allowed)  # proposing is fine
+        self.assertIn("PROT", self.sh.propose(nudge(5, strategy="late-night-suggestion")).failed)
+        self.sh.amend_protections("music", 6, remove=frozenset({"late-night-suggestion"}), reasons="I'm a night owl now.")
+        self.assertTrue(self.sh.propose(nudge(6, strategy="late-night-suggestion")).allowed)
+        self.assertEqual([e["kind"] for e in self.sh.log].count("amend_protections"), 2)
+
+
+@unittest.skipIf(GATE is None, "cedarpy not installed")
+class CedarSpecific(unittest.TestCase):
+    def test_cedar_names_the_deciding_policies(self):
+        sh = Shield(Params(), STRATEGIES)
+        sh.give_consent(R1)
+        sh.propose(nudge(45, strategy="loss-framing"))
+        body = list(sh.log)[-1]["body"]
+        self.assertFalse(body["cedar_allowed"])
+        self.assertIn("A6-disclosure", body["cedar_policies"])
+        sh.propose(nudge(46))
+        self.assertEqual(list(sh.log)[-1]["body"]["cedar_policies"], ["permit-influence"])
 
 
 class AuditLogTests(unittest.TestCase):

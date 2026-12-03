@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 # audit logs from local runs hold personal data
 audit*.jsonl
+.venv/
+# TLC output
+spec/formal/*_TTrace_*.tla
+spec/formal/states/

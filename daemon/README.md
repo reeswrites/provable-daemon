@@ -10,13 +10,17 @@ Consent rules A1–A12 from [`spec/consent-spec-v0.md`](../spec/consent-spec-v0.
 | `provable_daemon/checker.py` | One check per rule over the consent state; `check_action` returns a verdict | A1–A11 |
 | `provable_daemon/shield.py` | The only way state changes or an action gets through; logs everything | A3 (revoke has no preconditions), A12 |
 | `provable_daemon/audit_log.py` | Append-only, SHA-256 hash-chained log; `verify()` finds tampering | A12 |
+| `provable_daemon/cedar_gate.py` | Builds a Cedar request from the consent state and asks `policies/consent.cedar` to decide (needs cedarpy) | differential check of A1–A11 + protections |
 | `tests/test_worked_example.py` | The consent spec §4 worked example, the deep variant, and a test per rule | all |
 
-Run from the repo root (Python 3.10+, standard library only):
+Run from the repo root:
 
 ```
-python3 -m unittest discover -s daemon -t daemon
+.venv/bin/python -m unittest discover -s daemon -t daemon   # both engines, must agree (27 tests)
+PD_ENGINE=python python3 -m unittest discover -s daemon -t daemon   # standard library only
 ```
+
+With a Cedar gate, `Shield` lets an action through only if both engines allow it, and logs both decisions; `strict_agreement=True` (used in tests) raises on any disagreement.
 
 ## What v0 does and doesn't show
 
@@ -24,5 +28,5 @@ python3 -m unittest discover -s daemon -t daemon
 - `ĉ` comes in from outside (`Shield.observe_connectedness`). How to estimate it is open.
 - The A8 rate rule needs a constant `k` the spec doesn't give, so it's **off by default** (`Params.k = None`). Re-consent within `Δ_re` (default 3 days) after drift passes `δ` is on.
 - Revocation applies from the moment it is made (`t ≥ t_revoke`), slightly stricter than the spec's `t' > t`.
-- T15's circularity isn't handled: all drift is treated alike. The proposed split (drift the daemon caused triggers re-consent and does not weaken consent; Carroll et al. 2022) waits for Rees.
+- Protections (Dec 3 evening draft, not signed off): `Shield.amend_protections` is the person's only route; protections don't decay, outlive revocation and re-consent, and beat permissions (`PROT`). The daemon may propose amendments (`PROPOSE_AMENDMENT`), never make them (`CHANGE`). Telling daemon-caused from natural drift isn't estimated here: Python takes one `ĉ`; the TLA+ model tracks both kinds.
 - Not wired to Otto. Ask Rees before connecting it to real actions.

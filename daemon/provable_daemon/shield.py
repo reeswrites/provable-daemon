@@ -33,8 +33,20 @@ def _jsonable(x: Any) -> Any:
 
 
 class Shield:
-    def __init__(self, params: Optional[Params] = None, strategies: Optional[list[Strategy]] = None, log: Optional[AuditLog] = None) -> None:
+    def __init__(
+        self,
+        params: Optional[Params] = None,
+        strategies: Optional[list[Strategy]] = None,
+        log: Optional[AuditLog] = None,
+        cedar: Any = None,
+        strict_agreement: bool = False,
+    ) -> None:
+        """`cedar`: an optional CedarGate. With it, an action passes only if both engines allow it
+        (defense in depth), and any disagreement is logged; `strict_agreement` makes it raise."""
         self.state = ConsentState(params=params or Params())
+        self.cedar = cedar
+        self.strict_agreement = strict_agreement
+        self.disagreements: list[dict[str, Any]] = []
         self.log = log if log is not None else AuditLog()
         for s in strategies or []:
             self.state.strategies[s.name] = s
@@ -76,17 +88,34 @@ class Shield:
         self.state.connectedness[record_id].sort()
         self.log.append("connectedness", {"record_id": record_id, "t": t, "c_hat": c_hat})
 
+    def amend_protections(self, domain: str, t: float, add: frozenset[str] = frozenset(), remove: frozenset[str] = frozenset(), reasons: str = "") -> None:
+        """Rules of change: the person (never the daemon) adds or lifts protections. Drift never does."""
+        prot = self.state.protections.setdefault(domain, set())
+        prot |= set(add)
+        prot -= set(remove)
+        self.log.append("amend_protections", {"domain": domain, "t": t, "add": sorted(add), "remove": sorted(remove), "reasons": reasons, "by": "person"})
+
     # ------------------------------------------------------------ actions and outputs
 
     def propose(self, a: InfluenceAction) -> Verdict:
         """Check an action; if allowed, spend its intensity. Logged either way."""
         v = check_action(self.state, a)
+        cedar_body: dict[str, Any] = {}
+        if self.cedar is not None:
+            c_allowed, c_policies = self.cedar.decide(self.state, a)
+            cedar_body = {"cedar_allowed": c_allowed, "cedar_policies": c_policies}
+            if c_allowed != v.allowed:
+                d = {"action": _jsonable(asdict(a)), "python": v.allowed, "python_failed": list(v.failed), "cedar": c_allowed, "cedar_policies": c_policies}
+                self.disagreements.append(d)
+                if self.strict_agreement:
+                    raise AssertionError(f"Python checker and Cedar disagree: {d}")
+                v = Verdict(allowed=False, failed=v.failed + ("ENGINES",), reasons=v.reasons + ("engines disagree; blocked",), notes=v.notes)
         if v.allowed and a.record_id:
             key = (a.record_id, int(a.t))
             self.state.usage[key] = self.state.usage.get(key, 0) + a.intensity
         self.log.append(
             "action",
-            {"action": _jsonable(asdict(a)), "allowed": v.allowed, "failed": list(v.failed), "reasons": list(v.reasons), "notes": list(v.notes)},
+            {"action": _jsonable(asdict(a)), "allowed": v.allowed, "failed": list(v.failed), "reasons": list(v.reasons), "notes": list(v.notes), **cedar_body},
         )
         return v
 

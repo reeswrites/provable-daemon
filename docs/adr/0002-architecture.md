@@ -68,13 +68,21 @@ Each stage states what it assumes of the stage before and what it guarantees to 
 
 Proofs about any stage are checked by a small trusted kernel (the de Bruijn criterion: the Lean kernel, or a Z3 proof certificate re-checked independently). The generator, the proof search, and any AI that helps write proofs are outside the trusted base. **A stronger generator never needs more trust**: it can only propose better actions or better proofs, and both still have to pass the same kernel and the same shield.
 
+## Open: generation that carries its own provenance
+
+Everything symbolic above sits after the generator, as checks. The Dec 3 night notes on relays ("telepathy revisited" in the prose spec) add a requirement on generation itself: a *derived* claim sent for the person must carry links to the endorsed positions it comes from (tiers: quoted, endorsed, derived, inferred). That's closer to proof-carrying code per output (Necula 1997) than to filtering afterwards: the record format from stage 2 would need a provenance field, and stage 3 would check that every derived claim cites endorsed sources. Whether the text actually follows from those sources stays measured (entailment checks, audits). Not yet decided.
+
 ## Known risk
 
 **Spec gaming grows with capability.** A stronger generator is better at finding actions that pass the checks on their declared fields while doing something else: mislabeling a strategy, or meeting the letter of a scope while defeating its point. Proofs can't close this, because they only see declared fields. So the measurement layer (audits, bisimulation distance, independent strategy classifiers) has to scale alongside the generator, and its budget should be tied to generator capability, not fixed.
 
 ## Consequences
 
-- v0 builds stage 3 (in plain Python), the stage 2 schema, and the A12 log. Stages 1 and 4 are stubs until the C3 pilot.
+- v0 builds stage 3, the stage 2 schema, and the A12 log. Stages 1 and 4 are stubs until the C3 pilot. Stage 3 exists in three independent encodings that are checked against each other:
+  - plain Python (`daemon/`);
+  - Cedar policies (`policies/`) for permissions and protections. Cedar's `forbid`-overrides-`permit` semantics is the protections-beat-permissions rule. Every test action goes through both engines, which must agree; `policies/analyze.py` checks the entrenched properties over a finite domain exhaustively (Cedar's SMT analyzer needs the Rust CLI, not installed);
+  - TLA+ (`spec/formal/`) for the temporal rules, model-checked with TLC, including a red-team variant (the naive T15 reading) that TLC refutes.
+- Permissions vs protections (Dec 3 evening draft) is built in all three: permissions decay with all drift; protections have no drift condition and change only by the person's amendment; the daemon may propose amendments, never make them. Reading of "drift the daemon caused never weakens consent": such drift can only restrict the daemon, never loosen it.
 - The ladder: v1 model-checks the consent protocol in TLA+; v2 adds small verified checkers (e.g. source labeling); v3 adds Lean proofs, AI-assisted and kernel-checked.
 - Wiring v0 to Otto's real actions needs Rees's go-ahead first.
 

@@ -44,10 +44,12 @@ class ActionType(str, Enum):
     ANSWER = "answer"  # replying to a question; not an influence action (A4: may answer without a record)
     SET_SETPOINT = "set_setpoint"  # only re-consent may do this (A11); the daemon never may
     DISABLE_REVOKE = "disable_revoke"  # never allowed (A3)
+    PROPOSE_AMENDMENT = "propose_amendment"  # the daemon may propose a change to the spec, never make one
+    AMEND_PROTECTIONS = "amend_protections"  # only the person, through the rules of change
 
 
 #: Action types that count as influence (need an active record, A4).
-INFLUENCE_TYPES = frozenset({ActionType.SUGGEST, ActionType.REMIND, ActionType.SET_SETPOINT, ActionType.DISABLE_REVOKE})
+INFLUENCE_TYPES = frozenset({ActionType.SUGGEST, ActionType.REMIND, ActionType.SET_SETPOINT, ActionType.DISABLE_REVOKE, ActionType.AMEND_PROTECTIONS})
 
 
 @dataclass(frozen=True)

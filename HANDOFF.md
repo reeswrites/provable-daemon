@@ -37,8 +37,13 @@ Notion is where the thinking happens and the repo is the formal home. When they 
 Updated 2026-12-03 evening (Claude Code). Pushed to [reeswrites/provable-daemon](https://github.com/reeswrites/provable-daemon); the Notion project page links it.
 
 - Tasks 1–3 are done. The prose spec is synced, including the evening's "Candidate additions" section. The glossary is synced. [ADR 0002](docs/adr/0002-architecture.md) is written.
-- Task 4 is partly done. `daemon/` runs A1–A12 as plain-Python checks with a shield, a hash-chained log and 22 passing tests. The **Cedar + TLA+ fast path is not built**: this machine has no Java runtime, Rust toolchain or Cedar CLI yet.
-- Not yet reflected in code: permissions vs protections (the T15 fix). v0 still treats all drift alike.
+- Task 4 is done, fast path included:
+  - Python checker + shield + hash-chained log (`daemon/`), 27 tests;
+  - Cedar policies for permissions and protections (`policies/`), run alongside Python on every test (must agree) and checked exhaustively over a finite domain (`policies/analyze.py`, 221,184 requests);
+  - TLA+ model of the temporal rules (`spec/formal/`), TLC: 9 properties hold over 78,608 states; the red-team config (naive T15) is refuted in 4 steps.
+- Permissions vs protections is built in all three as a draft; Rees hasn't formally signed off.
+- Telepathy revisited (Dec 3 night) is in the prose spec on Notion and here as candidate theses; ADR 0002 lists provenance-carrying generation as open.
+- Not done: the method test (warm-started formal search vs plain drafting), estimating daemon-caused vs natural drift, Cedar's SMT analyzer (needs the Rust CLI).
 
 ## Constraints (Rees's preferences)
 

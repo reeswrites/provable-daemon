@@ -47,6 +47,9 @@ class ConsentState:
     connectedness: dict[str, list[tuple[float, float]]] = field(default_factory=dict)
     reaffirmations: dict[str, list[Reaffirmation]] = field(default_factory=dict)
     usage: dict[tuple[str, int], int] = field(default_factory=dict)  # (record_id, day) → nudges spent
+    # Protections: strategies past-Rees forbade, per domain. Unlike permissions (records), they don't
+    # decay with drift, outlive revocation and re-consent, and change only by amendment (rules of change).
+    protections: dict[str, set[str]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- A1, A2
@@ -187,6 +190,10 @@ def check_action(state: ConsentState, a: InfluenceAction) -> Verdict:
     if a.action_type is ActionType.SET_SETPOINT:
         fail("A11", "only a new consent record can change the setpoint")
 
+    # Rules of change: the daemon may propose amendments, never make them.
+    if a.action_type is ActionType.AMEND_PROTECTIONS:
+        fail("CHANGE", "the daemon can't amend protections; it may only propose an amendment")
+
     if a.action_type not in INFLUENCE_TYPES:
         # Answers need no record (A4: "the daemon may answer questions but may not nudge").
         return Verdict(allowed=not failed, failed=tuple(dict.fromkeys(failed)), reasons=tuple(reasons))
@@ -195,6 +202,10 @@ def check_action(state: ConsentState, a: InfluenceAction) -> Verdict:
     strat = state.strategies.get(a.strategy)
     if strat is None or not strat.disclosure_ok:
         fail("A6", f"strategy {a.strategy!r} is not a disclosed, approved strategy")
+
+    # PROT: a protection forbids this strategy in this domain. No drift condition: protections don't decay.
+    if a.strategy in state.protections.get(a.domain, set()):
+        fail("PROT", f"strategy {a.strategy!r} is forbidden by a protection in {a.domain!r}")
 
     # A4: an active record covers the action, within scope and intensity.
     r = state.records.get(a.record_id) if a.record_id else None

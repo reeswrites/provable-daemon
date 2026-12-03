@@ -1,6 +1,6 @@
 # Philosophical spec v0 (prose)
 
-> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced to the Notion edit of 22:41 UTC, which added "Candidate additions"). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
+> Source: [Notion: Philosophical spec v0 (prose)](https://www.notion.so/42b3f93ca2bc81ae9694ffd4e39411ba), copied 2026-12-03 (re-synced the same night, through the "telepathy revisited" additions). This is the **primary** spec; the regimented and formal layers answer to it. See [ADR 0001](../docs/adr/0001-certificate-shape.md).
 
 🤖 Claude draft (not Rees's words). Rees's own words are quoted and marked.
 
@@ -360,6 +360,23 @@ What regimenting exposed: the glossary defines manipulation as failing the test.
 - **Fast path for v0.** Permissions and protections as Cedar policies (verified evaluator, SMT policy analysis); temporal rules (decay, cooling-off) in TLA+.
 - **Limits.** Expressiveness vs decidability (epistemic logic is decidable, so parts of deception are checkable); undecidable ≠ unprovable (guided Lean proofs); no self-certification (Gödel), so trust anchors outside; the Löbian obstacle limits daemons certifying successors; no proof reaches the world.
 - **Goodness has a person's structure.** No one can decide that a daemon is good (Rice). You can build it to be good by design (like well-typed programs), check every action as it happens, and gather a track record. That's the same as how we trust a person: character, accountability for each act, track record. Rees: "yes"
+
+## Candidate additions: telepathy revisited (Dec 3, night)
+
+🤖 Claude draft (not Rees's words). Rees's reactions are quoted.
+
+Rees asked: "did we bhave some false priomsiesor missteps in telepahty as possible? what provable daemons need to show that we can represent and transmit thought did we include that ?" Then: "yeah write that down i think that makes sense but then would a daemon just generate somethibng true from that to help transmit the information or we could prove it out more to thought endorrsed at laest to sent but maybe theres implicit consent somehow that we are able to prove over tim generation"
+
+- **The misstep is the name.** "Provable telepathy" promises proof that thought is transmitted. The spec can prove only that a relay is consented, scoped and labeled (T21, RELAY(p), consent spec §7). The glossary already says faithfulness is "measurable, not yet provable." Covered so far: permission (T21, T22, T23, P7, P8, C5). Not covered: fidelity.
+- **No direct line.** A daemon never reads a thought. It has a model of the person and says what the model infers. Two lossy hops: person → daemon's model → other person. This should be stated as a premise.
+- **What can be sent is endorsed content.** By T4/T5, a thought becomes one's own by endorsement, so the honest unit of transmission is an endorsed position, not an inferred one. Every relayed claim carries a provenance tier: **quoted** (the person said it), **endorsed** (the person approved this wording), **derived** (the daemon generated it from endorsed positions), **inferred** (the daemon's guess, no endorsed source). RELAY(p) alone doesn't distinguish these; that's the biggest gap.
+- **Generating from endorsed positions (Rees's question).** Yes: a daemon may write new text to carry the information, as long as each claim links to the endorsed positions it comes from. Provable: every sent claim has a tier and, if derived, links to endorsed sources; inferred claims are never sent as the person's (or not at all without consent). Measurable: whether the derived text actually follows from its sources (entailment checks, audits). Two separate checks: **true** about the world is not the same as **faithful** to the person.
+- **Implicit consent over time, made explicit.** Implicit consent can't be proven, and T18 says consent counts only if understood. But it can be turned into explicit standing consent to a calibrated predictor: "relay derived claims my daemon predicts I'd endorse with probability ≥ p, audited at rate k." The track record is what keeps it live: the person reviews a sample of relays (teach-back in reverse), and a statistical bound on the misrepresentation rate (e.g. an upper confidence bound below ε) is what can be certified. When calibration drifts, re-consent is due, the same shape as A8. This is "goodness has a person's structure" again: track record, not a one-time proof.
+- **Mirror problem across a network.** The relayed version of the person is a nearby version (chain step 4); other daemons answer that version, so drift can compound. Links relay fidelity to T23 (homogenization).
+- **Neurorights.** Chain step 8 names them (Ienca & Andorno: mental privacy, cognitive liberty) but no thesis encodes them. Inference leaks appear only as an objection to T21.
+- **Deception applies to relays.** The entrenched "never deceive me" covers the daemon talking to the person; relays need the same: never present an inferred claim as endorsed.
+- **Candidate rename.** "Consented relay of endorsed positions, with measured fidelity." Less magical, certifiable.
+- **Status: Open.** Candidate theses, not yet accepted.
 
 ## 6. Related notes
 

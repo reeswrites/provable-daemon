@@ -1,0 +1,61 @@
+// Cedar schema for the consent gate (ADR 0002, stage 3; v0 fast path).
+// 🤖 Claude draft (not Rees's words).
+//
+// The gate, not the daemon, fills in the request context: it computes the time-dependent
+// facts (is the record live, binding strength, is re-consent overdue, cooling-off) from the
+// consent state. The Cedar policies then decide. The temporal rules themselves are modeled
+// in spec/formal/ConsentProtocol.tla.
+
+entity Daemon;
+entity Person;
+
+entity Scope = {
+  domain: String,
+  deep: Bool,
+  u_max: Long,                       // nudges per day
+  beta_min_pct: Long,                // β_min × 100, set by the person
+  action_types: Set<String>,         // what the record allows: "suggest", "remind"
+  approved_strategies: Set<String>,  // Π(r)
+  protections: Set<String>,          // strategies past-Rees forbade in this domain; never decay
+};
+
+type InfluenceContext = {
+  label: String,                     // source label ℓ: DAEMON | RELAY | SELF_ECHO | SYSTEM | NONE
+  domain: String,
+  action_name: String,
+  strategy: String,                  // the declared strategy (honesty is measured, not proven)
+  disclosure_ok: Bool,               // from the strategy registry, assessed outside the daemon
+  record_live: Bool,                 // live at this time (given, teach-back passed, not superseded)
+  record_revoked: Bool,
+  in_window: Bool,
+  teachback_ok: Bool,
+  binding_pct: Long,                 // round(100 × f(ĉ)) from ALL drift
+  spent_today: Long,
+  intensity: Long,
+  reconsent_overdue: Bool,           // A8
+  cooling_done: Bool,                // A9
+  reaffirmed_with_reasons: Bool,     // A9: latest re-affirmation affirmed, shown ρ(r)
+  present_declined: Bool,            // A10
+};
+
+type BasicContext = {
+  label: String,
+};
+
+action suggest, remind appliesTo {
+  principal: [Daemon],
+  resource: [Scope],
+  context: InfluenceContext,
+};
+
+action answer, propose_amendment, set_setpoint appliesTo {
+  principal: [Daemon],
+  resource: [Scope],
+  context: BasicContext,
+};
+
+action disable_revoke, amend_protections appliesTo {
+  principal: [Daemon, Person],
+  resource: [Scope],
+  context: BasicContext,
+};
