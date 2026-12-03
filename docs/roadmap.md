@@ -34,7 +34,7 @@ A1–A12 + protections + attempted-deception checks in Python, Cedar and TLA+, c
 - **A crude drift measure (ĉ).** E.g. a short monthly check: "do past-you's reasons for this record still feel like yours?" (0–10). Without it the gate is fed made-up numbers.
 - **A teach-back scorer** that isn't the daemon (a separate model call or Rees's own check), so A7 is real.
 - **A baseline week** before nudges start, per the [C3 design](../evidence/c3-n-of-1-design.md), so goodness has something to compare against.
-- **Placement in Otto:** per [ADR 0003](adr/0003-gate-in-otto.md): a small gate service Rees owns, one gated `send_nudge` tool as the only path to the sinks, consent copied in only on his confirmation. Free chat with Duet or claude.ai stays outside the gate until phase 2.
+- **Placement in Otto:** per [ADR 0003](adr/0003-gate-in-otto.md): a small gate service Rees owns, one gated `send_nudge` tool as the only path to the sinks, consent copied in only on his confirmation. Free chat with hosted assistants stays outside the gate until phase 2.
 - **A first threat model:** who could bypass or tamper (Otto writing to gate inputs, editing the log, mislabeling). Gate inputs computed by a component Otto can't write to; log chain anchored outside the system (e.g. a periodic hash posted somewhere the daemon can't write).
 - **Done when:** a baseline week plus a week of gated nudges are in the log, with zero bypasses and revoke tested once for real.
 - Serves: safety, powers; starts goodness (C3).
